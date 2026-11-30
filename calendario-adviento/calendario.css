@@ -1,4 +1,6 @@
-/* Diseño provisional. Los colores y la fuente se cambian en :root. */
+/* Diseño provisional. Los colores y la fuente se cambian en :root.
+   Mobile-first: la base está pensada para un iPhone 15 (393 × 852).
+   Las pantallas más anchas se ajustan al final del archivo. */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
 :root {
@@ -15,59 +17,82 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
 
-body {
-    min-height: 100vh;
+html {
     background: var(--fondo);
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Ocupa el alto visible de Safari y respeta la Dynamic Island y la barra de inicio. */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding:
+        max(8px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
     color: var(--texto);
-    padding: 16px;
     text-align: center;
 }
 
+/* 44px es el tamaño táctil mínimo recomendado en iOS. */
 .volver {
-    display: block;
-    text-align: left;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--texto);
     text-decoration: none;
 }
 
 main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
     max-width: 640px;
-    margin: 24px auto;
+    margin: 0 auto;
 }
 
 h1 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
+    line-height: 1.3;
 }
 
 #aviso {
-    min-height: 1.5em;
-    margin: 8px 0 16px;
-    font-size: 0.9rem;
+    min-height: 2.8em;
+    margin: 4px 0 8px;
+    font-size: 0.85rem;
+    line-height: 1.4;
     opacity: 0.8;
 }
 
+/* 4 × 6: las filas se reparten el alto libre para que quepan los 24 días. */
 #rejilla {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(52px, 1fr);
     gap: 10px;
 }
 
-@media (min-width: 560px) {
-    #rejilla {
-        grid-template-columns: repeat(6, 1fr);
-    }
-}
-
 .casilla {
-    aspect-ratio: 1;
     border: 2px solid transparent;
-    border-radius: 14px;
+    border-radius: 16px;
     font-size: 1.3rem;
     font-weight: 600;
     color: var(--texto);
     cursor: pointer;
+    touch-action: manipulation;
+}
+
+.casilla:active {
+    transform: scale(0.95);
 }
 
 .casilla[data-estado="lista"] {
@@ -93,11 +118,15 @@ h1 {
 
 dialog {
     margin: auto;
-    width: min(92vw, 440px);
-    max-height: 90vh;
-    padding: 24px;
+    width: calc(100vw - 32px);
+    max-width: 440px;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 20px;
     border: none;
-    border-radius: 20px;
+    border-radius: 24px;
     background: var(--ventana);
     color: var(--texto);
     text-align: center;
@@ -115,7 +144,8 @@ dialog::backdrop {
 .media {
     display: block;
     max-width: 100%;
-    max-height: 55vh;
+    max-height: 50vh;
+    max-height: 50dvh;
     margin: 16px auto 0;
     border-radius: 12px;
 }
@@ -135,11 +165,35 @@ dialog::backdrop {
 }
 
 #cerrar {
+    width: 100%;
+    min-height: 48px;
     margin-top: 20px;
-    padding: 8px 24px;
     border: none;
     border-radius: 80px;
     background: var(--acento);
     color: var(--texto);
+    font-size: 1rem;
     cursor: pointer;
+}
+
+/* Tabletas y computadores */
+@media (min-width: 600px) {
+    main {
+        flex: none;
+    }
+
+    #rejilla {
+        flex: none;
+        grid-template-columns: repeat(6, 1fr);
+        grid-auto-rows: auto;
+    }
+
+    .casilla {
+        aspect-ratio: 1;
+    }
+
+    #cerrar {
+        width: auto;
+        padding: 0 32px;
+    }
 }
