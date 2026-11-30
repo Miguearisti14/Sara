@@ -1,0 +1,28 @@
+// Contenido del calendario. Este es el único archivo que necesitas editar para llenar los días.
+//
+// Cada día puede tener:
+//   tipo:    "mensaje", "foto", "video" o "vale"
+//   titulo:  el encabezado de la ventana
+//   texto:   el mensaje (usa \n para saltar de línea)
+//   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
+//
+// Ejemplos:
+//   2: { tipo: "foto",  titulo: "Ese día", texto: "...", archivo: "media/dia-2.jpg" },
+//   3: { tipo: "video", titulo: "Para ti", texto: "...", archivo: "media/dia-3.mp4" },
+//   4: { tipo: "vale",  titulo: "Un masaje", texto: "Canjéalo cuando quieras." },
+//
+// Un día que no esté en esta lista muestra un aviso de "todavía estoy preparando esto".
+
+const CONFIG = {
+    anio: 2026,
+    mes: 12,        // diciembre
+    totalDias: 24,
+};
+
+const DIAS = {
+    1: {
+        tipo: "mensaje",
+        titulo: "Empieza la cuenta regresiva",
+        texto: "Cada día de diciembre hay una casilla nueva para ti.",
+    },
+};

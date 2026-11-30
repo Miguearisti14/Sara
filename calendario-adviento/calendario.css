@@ -1,0 +1,145 @@
+/* Diseño provisional. Los colores y la fuente se cambian en :root. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --fondo: #000;
+    --texto: #f0ffff;
+    --acento: #0a2be9;
+    --abierta: #32c2c2;
+    --bloqueada: #1c1c24;
+    --ventana: #14141c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--fondo);
+    color: var(--texto);
+    padding: 16px;
+    text-align: center;
+}
+
+.volver {
+    display: block;
+    text-align: left;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+main {
+    max-width: 640px;
+    margin: 24px auto;
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+#aviso {
+    min-height: 1.5em;
+    margin: 8px 0 16px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+#rejilla {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (min-width: 560px) {
+    #rejilla {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.casilla {
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.casilla[data-estado="lista"] {
+    background: var(--acento);
+}
+
+.casilla[data-estado="abierta"] {
+    background: transparent;
+    border-color: var(--abierta);
+    color: var(--abierta);
+}
+
+.casilla[data-estado="bloqueada"] {
+    background: var(--bloqueada);
+    color: #8a8a99;
+}
+
+.casilla:focus-visible,
+#cerrar:focus-visible {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+}
+
+dialog {
+    margin: auto;
+    width: min(92vw, 440px);
+    max-height: 90vh;
+    padding: 24px;
+    border: none;
+    border-radius: 20px;
+    background: var(--ventana);
+    color: var(--texto);
+    text-align: center;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.fecha {
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.media {
+    display: block;
+    max-width: 100%;
+    max-height: 55vh;
+    margin: 16px auto 0;
+    border-radius: 12px;
+}
+
+.texto {
+    margin-top: 16px;
+    white-space: pre-line;
+}
+
+.sello {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 2px 14px;
+    border: 2px dashed var(--abierta);
+    border-radius: 8px;
+    color: var(--abierta);
+}
+
+#cerrar {
+    margin-top: 20px;
+    padding: 8px 24px;
+    border: none;
+    border-radius: 80px;
+    background: var(--acento);
+    color: var(--texto);
+    cursor: pointer;
+}

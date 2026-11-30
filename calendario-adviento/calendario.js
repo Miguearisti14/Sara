@@ -1,0 +1,119 @@
+(function () {
+    // Con ?prueba en la dirección se pueden abrir todos los días y no se guarda nada.
+    const modoPrueba = new URLSearchParams(location.search).has("prueba");
+    const CLAVE = `adviento-${CONFIG.anio}-abiertos`;
+
+    const rejilla = document.getElementById("rejilla");
+    const aviso = document.getElementById("aviso");
+    const ventana = document.getElementById("ventana");
+    const contenido = document.getElementById("contenido");
+
+    function leerAbiertos() {
+        try {
+            return new Set(JSON.parse(localStorage.getItem(CLAVE)) || []);
+        } catch {
+            return new Set();
+        }
+    }
+
+    const abiertos = modoPrueba ? new Set() : leerAbiertos();
+
+    function guardarAbiertos() {
+        if (modoPrueba) return;
+        try {
+            localStorage.setItem(CLAVE, JSON.stringify([...abiertos]));
+        } catch {
+            // Sin almacenamiento disponible: el calendario funciona, pero no recuerda.
+        }
+    }
+
+    // Usa la fecha local del dispositivo: cada casilla se abre a medianoche.
+    function disponible(dia) {
+        return modoPrueba || new Date() >= new Date(CONFIG.anio, CONFIG.mes - 1, dia);
+    }
+
+    function crear(etiqueta, clase, texto) {
+        const elemento = document.createElement(etiqueta);
+        if (clase) elemento.className = clase;
+        if (texto) elemento.textContent = texto;
+        return elemento;
+    }
+
+    function mostrar(dia) {
+        const info = DIAS[dia] || {
+            tipo: "mensaje",
+            titulo: "Un momento",
+            texto: "Todavía estoy preparando esta sorpresa.",
+        };
+
+        contenido.replaceChildren(
+            crear("p", "fecha", `${dia} de diciembre`),
+            crear("h2", "", info.titulo)
+        );
+
+        if (info.tipo === "foto" && info.archivo) {
+            const foto = crear("img", "media");
+            foto.src = info.archivo;
+            foto.alt = info.titulo || "";
+            contenido.append(foto);
+        }
+
+        if (info.tipo === "video" && info.archivo) {
+            const video = crear("video", "media");
+            video.src = info.archivo;
+            video.controls = true;
+            video.playsInline = true;
+            contenido.append(video);
+        }
+
+        if (info.tipo === "vale") contenido.append(crear("p", "sello", "Vale por"));
+        if (info.texto) contenido.append(crear("p", "texto", info.texto));
+
+        ventana.dataset.tipo = info.tipo;
+        ventana.showModal();
+    }
+
+    function pintar(casilla, dia) {
+        const estado = abiertos.has(dia) ? "abierta" : disponible(dia) ? "lista" : "bloqueada";
+        const nombres = { abierta: "abierta", lista: "por abrir", bloqueada: "bloqueada" };
+        casilla.dataset.estado = estado;
+        casilla.setAttribute("aria-label", `Día ${dia}, ${nombres[estado]}`);
+    }
+
+    function pulsar(casilla, dia) {
+        if (!disponible(dia)) {
+            aviso.textContent = `Esta se abre el ${dia} de diciembre.`;
+            return;
+        }
+        aviso.textContent = "";
+        abiertos.add(dia);
+        guardarAbiertos();
+        pintar(casilla, dia);
+        mostrar(dia);
+    }
+
+    function construir() {
+        const casillas = [];
+        for (let dia = 1; dia <= CONFIG.totalDias; dia++) {
+            const casilla = crear("button", "casilla", String(dia));
+            casilla.type = "button";
+            casilla.addEventListener("click", () => pulsar(casilla, dia));
+            pintar(casilla, dia);
+            casillas.push(casilla);
+        }
+        rejilla.replaceChildren(...casillas);
+    }
+
+    document.getElementById("cerrar").addEventListener("click", () => ventana.close());
+
+    // Al cerrar, vaciar para que un video no siga sonando.
+    ventana.addEventListener("close", () => contenido.replaceChildren());
+
+    // Si la página quedó abierta de un día para otro, actualizar los bloqueos.
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) construir();
+    });
+
+    if (modoPrueba) aviso.textContent = "Modo de prueba: todos los días están disponibles.";
+    construir();
+})();
