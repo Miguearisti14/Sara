@@ -46,10 +46,22 @@
             texto: "Todavía estoy preparando esta sorpresa.",
         };
 
-        contenido.replaceChildren(
-            crear("p", "fecha", `${dia} de diciembre`),
-            crear("h2", "", info.titulo)
-        );
+        contenido.replaceChildren(crear("p", "fecha", `${dia} de diciembre`));
+
+        // Los vales llevan el título y el texto sobre la imagen del cupón.
+        if (info.tipo === "vale") {
+            const cupon = crear("div", "cupon");
+            const fondo = crear("img", "cupon-fondo");
+            fondo.src = "img/cupon.png";
+            fondo.alt = "";
+            const letras = crear("div", "cupon-texto");
+            letras.append(crear("h2", "", info.titulo));
+            if (info.texto) letras.append(crear("p", "texto", info.texto));
+            cupon.append(fondo, letras);
+            contenido.append(cupon);
+        } else {
+            contenido.append(crear("h2", "", info.titulo));
+        }
 
         if (info.tipo === "foto" && info.archivo) {
             const foto = crear("img", "media");
@@ -66,7 +78,7 @@
             contenido.append(video);
         }
 
-        if (info.texto) contenido.append(crear("p", "texto", info.texto));
+        if (info.texto && info.tipo !== "vale") contenido.append(crear("p", "texto", info.texto));
 
         ventana.dataset.tipo = info.tipo;
         ventana.showModal();

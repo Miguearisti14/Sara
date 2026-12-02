@@ -335,6 +335,49 @@ dialog h2 {
     white-space: pre-line;
 }
 
+/* Cupón: la imagen tiene fondo blanco, con multiply se funde con la ventana. */
+.cupon {
+    position: relative;
+    width: 78%;
+    margin: 4px auto 0;
+}
+
+.cupon-fondo {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+}
+
+/* El texto va dentro del recuadro del cupón y sigue su inclinación. */
+.cupon-texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 62%;
+    transform: translate(-50%, -52%) rotate(-8.5deg);
+    color: #fff;
+}
+
+.cupon-texto h2 {
+    color: #fff;
+    font-size: 1.3rem;
+}
+
+.cupon-texto .texto {
+    margin-top: 2px;
+    font-size: 0.85rem;
+}
+
+/* Sin barra de desplazamiento cuando el contenido cabe. */
+dialog {
+    scrollbar-width: none;
+}
+
+dialog::-webkit-scrollbar {
+    display: none;
+}
+
 .sello {
     display: inline-block;
     margin-top: 16px;
