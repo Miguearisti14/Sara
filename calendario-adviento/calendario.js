@@ -94,6 +94,16 @@
         ventana.showModal();
     }
 
+    // Letrero para los días que todavía no se pueden abrir.
+    function letrero(dia) {
+        contenido.replaceChildren(
+            crear("h2", "", "Wait, todavía nooo"),
+            crear("p", "texto", `Esta se abre el ${dia} de diciembre.`)
+        );
+        ventana.dataset.tipo = "bloqueada";
+        ventana.showModal();
+    }
+
     function pintar(casilla, dia) {
         const estado = abiertos.has(dia) ? "abierta" : disponible(dia) ? "lista" : "bloqueada";
         const nombres = { abierta: "abierta", lista: "por abrir", bloqueada: "bloqueada" };
@@ -103,7 +113,7 @@
 
     function pulsar(casilla, dia) {
         if (!disponible(dia)) {
-            aviso.textContent = `Esta se abre el ${dia} de diciembre.`;
+            letrero(dia);
             return;
         }
         aviso.textContent = "";

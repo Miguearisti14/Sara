@@ -227,6 +227,32 @@ h1 {
     }
 }
 
+/* Candadito en la esquina de los días que todavía no se pueden abrir. */
+.casilla[data-estado="bloqueada"]::after {
+    content: "";
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 20px;
+    height: 20px;
+    background: url("img/candado.svg") center / contain no-repeat;
+}
+
+/* En las estrellas la esquina queda fuera de la forma, así que va abajo al centro. */
+.casilla.estrella[data-estado="bloqueada"]::after {
+    right: calc(50% - 9px);
+    bottom: 12%;
+    width: 18px;
+    height: 18px;
+}
+
+.casilla.grande[data-estado="bloqueada"]::after {
+    right: 10px;
+    bottom: 10px;
+    width: 28px;
+    height: 28px;
+}
+
 .casilla[data-estado="abierta"] {
     box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ciruela);
 }
