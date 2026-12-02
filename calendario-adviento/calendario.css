@@ -26,9 +26,8 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Decoración de fondo del diseño: una franja de 203 px que se repite hacia abajo. */
 html {
-    background: var(--fondo) url("img/decoracion.svg") center -18px / 390px 203px repeat-y;
+    background: var(--fondo);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -42,6 +41,8 @@ body {
         max(24px, env(safe-area-inset-bottom))
         max(var(--margen), env(safe-area-inset-left));
     color: var(--tinta);
+    /* La decoración se sale por los lados de la pantalla; que no genere desplazamiento horizontal. */
+    overflow-x: clip;
 }
 
 main {
@@ -73,6 +74,28 @@ h1 {
     font-size: 0.85rem;
     line-height: 1.4;
     opacity: 0.75;
+}
+
+/* Decoración de fondo del diseño (franja de 203 px que se repite hacia abajo).
+   Empieza donde empieza la cuadrícula y llega hasta el final de la página: así nunca
+   queda detrás del título ni de otros textos. Va suavizada para no competir con los recuadros. */
+.tablero {
+    position: relative;
+    isolation: isolate;
+}
+
+.tablero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: calc(-1 * max(24px, env(safe-area-inset-bottom)));
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: url("img/decoracion.svg") center top / 390px 203px repeat-y;
+    opacity: 0.4;
+    filter: saturate(0.7);
 }
 
 /* Cuadrícula del diseño: 8 filas cuadradas y una última más alta. */
@@ -206,10 +229,14 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: fit-content;
     min-height: 44px;
-    margin-top: 16px;
+    margin: 16px auto 0;
+    padding: 0 18px;
+    border-radius: 80px;
+    /* Fondo sólido para que el texto no se mezcle con la decoración. */
+    background: var(--fondo);
     color: var(--tinta);
-    opacity: 0.7;
     text-decoration: none;
 }
 
