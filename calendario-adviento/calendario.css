@@ -330,6 +330,30 @@ dialog h2 {
     border-radius: 12px;
 }
 
+/* Varias fotos: se pasan de lado y la siguiente asoma un poco. */
+.carrusel {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+}
+
+.carrusel::-webkit-scrollbar {
+    display: none;
+}
+
+.carrusel .media {
+    flex: 0 0 82%;
+    width: 82%;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    object-fit: cover;
+    scroll-snap-align: center;
+}
+
 .texto {
     margin-top: 16px;
     white-space: pre-line;

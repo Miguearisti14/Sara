@@ -5,6 +5,7 @@
 //   titulo:  el encabezado de la ventana
 //   texto:   el mensaje (usa \n para saltar de línea)
 //   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
+//            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //
 // Ejemplos:
 //   2: { tipo: "foto",  titulo: "Ese día", texto: "...", archivo: "media/dia-2.jpg" },
@@ -44,5 +45,10 @@ const DIAS = {
         tipo: "reto",
         titulo: "Reto del día",
         texto: "Tómate una foto de cómo estás justo ahora y mándamela",
+    },
+    6: {
+        tipo: "foto",
+        titulo: "¿Recuerdas la primera vez que fui a tu casita?",
+        archivo: ["media/dia-6-1.jpg", "media/dia-6-2.jpg", "media/dia-6-3.jpg"],
     },
 };

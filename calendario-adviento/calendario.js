@@ -64,10 +64,20 @@
         }
 
         if (info.tipo === "foto" && info.archivo) {
-            const foto = crear("img", "media");
-            foto.src = info.archivo;
-            foto.alt = info.titulo || "";
-            contenido.append(foto);
+            // "archivo" puede ser una foto o una lista de fotos que se pasan deslizando.
+            const fotos = [].concat(info.archivo).map((ruta) => {
+                const foto = crear("img", "media");
+                foto.src = ruta;
+                foto.alt = info.titulo || "";
+                return foto;
+            });
+            if (fotos.length > 1) {
+                const carrusel = crear("div", "carrusel");
+                carrusel.append(...fotos);
+                contenido.append(carrusel);
+            } else {
+                contenido.append(fotos[0]);
+            }
         }
 
         if (info.tipo === "video" && info.archivo) {
