@@ -101,6 +101,7 @@
             casilla.style.gridColumn = `${forma.col} / span ${forma.ancho || 1}`;
             casilla.style.gridRow = `${forma.fila} / span ${forma.alto || 1}`;
             casilla.style.setProperty("--imagen", `url("img/${forma.imagen}")`);
+            if (forma.tono) casilla.dataset.tono = forma.tono;
             if (forma.forma === "estrella") casilla.classList.add("estrella");
             if (forma.cubrir) casilla.classList.add("cubrir");
             if (forma.grande || (forma.alto || 1) > 1) casilla.classList.add("grande");
