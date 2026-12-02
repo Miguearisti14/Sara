@@ -4,14 +4,17 @@
 
 :root {
     --fondo: #fff;
-    --titulo: #009e1d;
-    --subtitulo: #d40707;
-    --tinta: #1f1f1f;
-    --recuadro: #fbf3e6;
-    --fondo-rojo: #f4b8b3;
-    --fondo-verde: #bddcc4;
-    --fondo-dorado: #f6dc95;
-    --ventana: #fffaf0;
+    /* Paleta tomada de la imagen de referencia: rosa, café, vino y ciruela. */
+    --rosa: #d96fa8;
+    --cafe: #a0603f;
+    --vino: #8c1d35;
+    --ciruela: #5c1238;
+    --dorado: #ffd65a;
+    --titulo: #d6609f;
+    --subtitulo: var(--vino);
+    --tinta: #2a1520;
+    --recuadro: var(--ciruela);
+    --ventana: #fff7fa;
     --margen: 18px;
     --espacio: 16px;
     /* Lado de un recuadro: reparte el ancho (máx. 480 px) entre las 4 columnas. */
@@ -78,7 +81,7 @@ h1 {
 
 /* Decoración de fondo del diseño (franja de 203 px que se repite hacia abajo).
    Empieza donde empieza la cuadrícula y llega hasta el final de la página: así nunca
-   queda detrás del título ni de otros textos. Va suavizada para no competir con los recuadros. */
+   queda detrás del título ni de otros textos. */
 .tablero {
     position: relative;
     isolation: isolate;
@@ -94,8 +97,6 @@ h1 {
     width: 100vw;
     transform: translateX(-50%);
     background: url("img/decoracion.svg") center top / 390px 203px repeat-y;
-    opacity: 0.4;
-    filter: saturate(0.7);
 }
 
 /* Cuadrícula del diseño: 8 filas cuadradas y una última más alta. */
@@ -110,14 +111,14 @@ h1 {
 .casilla {
     position: relative;
     isolation: isolate;
-    border: 1px solid #000;
-    border-radius: 12px;
+    border: none;
+    border-radius: 14px;
     background: var(--recuadro);
     font-family: 'Koh Santepheap', serif;
     font-size: 2rem;
-    color: #000;
-    /* Contorno blanco para que el número se lea sobre cualquier imagen. */
-    text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 9px #fff;
+    color: #fff;
+    /* Sombra oscura para que el número blanco se lea sobre cualquier imagen. */
+    text-shadow: 0 1px 3px rgba(40, 0, 20, 0.85), 0 0 8px rgba(40, 0, 20, 0.6);
     cursor: pointer;
     touch-action: manipulation;
     transition: transform 0.1s;
@@ -162,31 +163,35 @@ h1 {
     mask: url("img/estrella.svg") center / 100% 100% no-repeat;
 }
 
-/* Colores de fondo navideños (tonos claros para que se lean el número y la imagen). */
-.casilla[data-tono="rojo"] {
-    --recuadro: var(--fondo-rojo);
+/* Colores de fondo de los recuadros. */
+.casilla[data-tono="rosa"] {
+    --recuadro: var(--rosa);
 }
 
-.casilla[data-tono="verde"] {
-    --recuadro: var(--fondo-verde);
+.casilla[data-tono="cafe"] {
+    --recuadro: var(--cafe);
 }
 
-.casilla[data-tono="dorado"] {
-    --recuadro: var(--fondo-dorado);
+.casilla[data-tono="vino"] {
+    --recuadro: var(--vino);
 }
 
-/* Estados: los bloqueados conservan sus colores; solo les falta el brillo y el borde de los demás. */
+.casilla[data-tono="ciruela"] {
+    --recuadro: var(--ciruela);
+}
+
+/* Estados: los bloqueados conservan sus colores; el disponible late en dorado y el abierto lleva un aro. */
 .casilla[data-estado="lista"] {
     animation: late 1.8s ease-in-out infinite;
 }
 
 .casilla[data-estado="abierta"] {
-    box-shadow: 0 0 0 2px var(--titulo);
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ciruela);
 }
 
 .casilla.estrella[data-estado="abierta"] {
     box-shadow: none;
-    filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--titulo)) drop-shadow(0 0 2px var(--titulo));
+    filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--ciruela)) drop-shadow(0 0 2px var(--ciruela));
 }
 
 /* En las estrellas el resplandor sigue la forma, no el cuadrado. */
@@ -196,32 +201,32 @@ h1 {
 
 @keyframes late {
     50% {
-        box-shadow: 0 0 0 4px rgba(212, 7, 7, 0.35);
+        box-shadow: 0 0 0 4px var(--dorado);
     }
 }
 
 @keyframes late-estrella {
     50% {
-        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 3px var(--subtitulo));
+        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 3px var(--dorado));
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .casilla[data-estado="lista"] {
         animation: none;
-        box-shadow: 0 0 0 2px var(--subtitulo);
+        box-shadow: 0 0 0 3px var(--dorado);
     }
 
     .casilla.estrella[data-estado="lista"] {
         box-shadow: none;
-        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--subtitulo));
+        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--dorado));
     }
 }
 
 .casilla:focus-visible,
 #cerrar:focus-visible,
 .volver:focus-visible {
-    outline: 3px solid var(--subtitulo);
+    outline: 3px solid var(--ciruela);
     outline-offset: 2px;
 }
 
@@ -250,7 +255,7 @@ dialog {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 24px 20px;
-    border: 2px solid var(--titulo);
+    border: 2px solid var(--rosa);
     border-radius: 24px;
     background: var(--ventana);
     color: var(--tinta);
@@ -303,7 +308,7 @@ dialog h2 {
     margin-top: 20px;
     border: none;
     border-radius: 80px;
-    background: var(--titulo);
+    background: var(--vino);
     color: #fff;
     font-size: 1rem;
     cursor: pointer;
