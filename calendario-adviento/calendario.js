@@ -66,7 +66,6 @@
             contenido.append(video);
         }
 
-        if (info.tipo === "vale") contenido.append(crear("p", "sello", "Vale por"));
         if (info.texto) contenido.append(crear("p", "texto", info.texto));
 
         ventana.dataset.tipo = info.tipo;

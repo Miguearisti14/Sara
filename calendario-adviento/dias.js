@@ -32,7 +32,7 @@ const DIAS = {
     },
     3: {
         tipo: "vale",
-        titulo: "Un matcha latte",
-        texto: "Canjéalo cuando quieras.",
+        titulo: "Vale por:",
+        texto: "Un matcha latte",
     },
 };
