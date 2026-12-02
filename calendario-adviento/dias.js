@@ -25,4 +25,14 @@ const DIAS = {
         titulo: "Empieza la navidaaad",
         texto: "Abre un cajonsito cada día y recibe una sorpresa",
     },
+    2: {
+        tipo: "foto",
+        titulo: "Una fotico que solo tú y yo tenemos",
+        archivo: "media/dia-2.jpg",
+    },
+    3: {
+        tipo: "vale",
+        titulo: "Un matcha latte",
+        texto: "Canjéalo cuando quieras.",
+    },
 };
