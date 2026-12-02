@@ -1,7 +1,7 @@
 // Contenido del calendario. Este es el único archivo que necesitas editar para llenar los días.
 //
 // Cada día puede tener:
-//   tipo:    "mensaje", "foto", "video" o "vale"
+//   tipo:    "mensaje", "foto", "video", "vale" (sobre el cupón) o "reto" (sobre la polaroid)
 //   titulo:  el encabezado de la ventana
 //   texto:   el mensaje (usa \n para saltar de línea)
 //   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
@@ -39,5 +39,10 @@ const DIAS = {
         tipo: "mensaje",
         titulo: "Una pregunta para hoy",
         texto: "¿Cuál es tu recuerdo favorito de nosotros?",
+    },
+    5: {
+        tipo: "reto",
+        titulo: "Reto del día",
+        texto: "Tómate una foto de cómo estás justo ahora y mándamela",
     },
 };

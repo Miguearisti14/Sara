@@ -335,47 +335,74 @@ dialog h2 {
     white-space: pre-line;
 }
 
-/* Cupón: la imagen tiene fondo blanco, con multiply se funde con la ventana. */
-.cupon {
+/* Vales y retos: la imagen tiene fondo blanco, con multiply se funde con la ventana. */
+.tarjeta {
     position: relative;
-    width: 78%;
     margin: 4px auto 0;
 }
 
-.cupon-fondo {
+.tarjeta-fondo {
     display: block;
     width: 100%;
     height: auto;
     mix-blend-mode: multiply;
 }
 
-/* El texto va dentro del recuadro del cupón y sigue su inclinación. */
-.cupon-texto {
+.tarjeta-texto {
     position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.tarjeta-texto h2 {
+    color: #fff;
+}
+
+/* Cupón: el texto va dentro del recuadro y sigue su inclinación. */
+.tarjeta.vale {
+    width: 78%;
+}
+
+.vale .tarjeta-texto {
     top: 50%;
     left: 50%;
     width: 62%;
     transform: translate(-50%, -52%) rotate(-8.5deg);
-    color: #fff;
 }
 
-.cupon-texto h2 {
-    color: #fff;
+.vale h2 {
     font-size: 1.3rem;
 }
 
-.cupon-texto .texto {
+.vale .texto {
     margin-top: 2px;
     font-size: 0.85rem;
 }
 
-/* Sin barra de desplazamiento cuando el contenido cabe. */
-dialog {
-    scrollbar-width: none;
+/* Polaroid: el texto va dentro del recuadro oscuro de la foto. */
+.tarjeta.reto {
+    width: 72%;
 }
 
-dialog::-webkit-scrollbar {
-    display: none;
+.reto .tarjeta-texto {
+    left: 22.9%;
+    top: 8%;
+    width: 54.9%;
+    height: 66.9%;
+    padding: 6px;
+}
+
+.reto h2 {
+    font-size: 1.2rem;
+}
+
+.reto .texto {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    line-height: 1.35;
 }
 
 .sello {

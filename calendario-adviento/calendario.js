@@ -48,17 +48,17 @@
 
         contenido.replaceChildren(crear("p", "fecha", `${dia} de diciembre`));
 
-        // Los vales llevan el título y el texto sobre la imagen del cupón.
-        if (info.tipo === "vale") {
-            const cupon = crear("div", "cupon");
-            const fondo = crear("img", "cupon-fondo");
-            fondo.src = "img/cupon.png";
+        // Los vales y los retos llevan el título y el texto sobre una imagen (cupón o polaroid).
+        if (info.tipo === "vale" || info.tipo === "reto") {
+            const tarjeta = crear("div", `tarjeta ${info.tipo}`);
+            const fondo = crear("img", "tarjeta-fondo");
+            fondo.src = info.tipo === "vale" ? "img/cupon.png" : "img/polaroid.png";
             fondo.alt = "";
-            const letras = crear("div", "cupon-texto");
+            const letras = crear("div", "tarjeta-texto");
             letras.append(crear("h2", "", info.titulo));
             if (info.texto) letras.append(crear("p", "texto", info.texto));
-            cupon.append(fondo, letras);
-            contenido.append(cupon);
+            tarjeta.append(fondo, letras);
+            contenido.append(tarjeta);
         } else {
             contenido.append(crear("h2", "", info.titulo));
         }
@@ -78,7 +78,7 @@
             contenido.append(video);
         }
 
-        if (info.texto && info.tipo !== "vale") contenido.append(crear("p", "texto", info.texto));
+        if (info.texto && info.tipo !== "vale" && info.tipo !== "reto") contenido.append(crear("p", "texto", info.texto));
 
         ventana.dataset.tipo = info.tipo;
         ventana.showModal();
