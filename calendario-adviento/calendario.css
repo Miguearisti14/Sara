@@ -26,8 +26,9 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Decoración de fondo del diseño: una franja de 203 px que se repite hacia abajo. */
 html {
-    background: var(--fondo);
+    background: var(--fondo) url("img/decoracion.svg") center -18px / 390px 203px repeat-y;
     -webkit-text-size-adjust: 100%;
 }
 
