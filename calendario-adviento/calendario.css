@@ -1,15 +1,18 @@
-/* Diseño provisional. Los colores y la fuente se cambian en :root.
-   Mobile-first: la base está pensada para un iPhone 15 (393 × 852).
-   Las pantallas más anchas se ajustan al final del archivo. */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+/* Diseño de Figma "Calendario adviento" (iPhone, 390 px de ancho). Mobile-first.
+   Los colores y las fuentes se cambian en :root. */
+@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Koh+Santepheap&family=Poppins:wght@400;600&display=swap');
 
 :root {
-    --fondo: #000;
-    --texto: #f0ffff;
-    --acento: #0a2be9;
-    --abierta: #32c2c2;
-    --bloqueada: #1c1c24;
-    --ventana: #14141c;
+    --fondo: #fff;
+    --titulo: #009e1d;
+    --subtitulo: #d40707;
+    --tinta: #1f1f1f;
+    --recuadro: #fbf3e6;
+    --ventana: #fffaf0;
+    --margen: 18px;
+    --espacio: 16px;
+    /* Lado de un recuadro: reparte el ancho (máx. 480 px) entre las 4 columnas. */
+    --celda: calc((min(100vw, 480px) - 2 * var(--margen) - 3 * var(--espacio)) / 4);
 }
 
 * {
@@ -25,97 +28,190 @@ html {
     -webkit-text-size-adjust: 100%;
 }
 
-/* Ocupa el alto visible de Safari y respeta la Dynamic Island y la barra de inicio. */
+/* Respeta la Dynamic Island y la barra de inicio del iPhone. */
 body {
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
     padding:
-        max(8px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
-    color: var(--texto);
-    text-align: center;
-}
-
-/* 44px es el tamaño táctil mínimo recomendado en iOS. */
-.volver {
-    align-self: flex-start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--texto);
-    text-decoration: none;
+        max(16px, env(safe-area-inset-top))
+        max(var(--margen), env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(var(--margen), env(safe-area-inset-left));
+    color: var(--tinta);
 }
 
 main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     width: 100%;
-    max-width: 640px;
+    max-width: 444px;
     margin: 0 auto;
 }
 
 h1 {
-    font-size: 1.35rem;
+    padding-left: 6px;
+    font-family: 'Kaushan Script', cursive;
+    font-size: 2rem;
+    font-weight: 400;
     line-height: 1.3;
+    color: var(--titulo);
+}
+
+.subtitulo {
+    padding-left: 6px;
+    font-family: 'Kaushan Script', cursive;
+    font-size: 1.5rem;
+    line-height: 1.4;
+    color: var(--subtitulo);
 }
 
 #aviso {
     min-height: 2.8em;
-    margin: 4px 0 8px;
+    margin: 8px 6px 12px;
     font-size: 0.85rem;
     line-height: 1.4;
-    opacity: 0.8;
+    opacity: 0.75;
 }
 
-/* 4 × 6: las filas se reparten el alto libre para que quepan los 24 días. */
+/* Cuadrícula del diseño: 8 filas cuadradas y una última más alta. */
 #rejilla {
-    flex: 1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(52px, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, var(--celda));
+    grid-template-rows: repeat(8, var(--celda)) calc(var(--celda) * 2.14);
+    gap: var(--espacio);
+    justify-content: center;
 }
 
 .casilla {
-    border: 2px solid transparent;
-    border-radius: 16px;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--texto);
+    position: relative;
+    isolation: isolate;
+    border: 1px solid #000;
+    border-radius: 12px;
+    background: var(--recuadro);
+    font-family: 'Koh Santepheap', serif;
+    font-size: 2rem;
+    color: #000;
+    /* Contorno blanco para que el número se lea sobre cualquier imagen. */
+    text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 9px #fff;
     cursor: pointer;
     touch-action: manipulation;
+    transition: transform 0.1s;
+}
+
+.casilla.grande {
+    font-size: 2.5rem;
 }
 
 .casilla:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
+}
+
+/* La ilustración va en una capa aparte para poder atenuarla sin tocar el número. */
+.casilla::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--imagen) center / 78% no-repeat;
+}
+
+.casilla.cubrir::before {
+    background-size: cover;
+}
+
+/* Estrellas: la imagen se recorta con la forma de estrella del diseño. */
+.casilla.estrella {
+    border: none;
+    border-radius: 0;
+    background: none;
+    /* Contorno negro fino, como en el diseño. */
+    filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 0.6px #000);
+}
+
+.casilla.estrella::before {
+    inset: 2.69% 4.88% 11.23% 4.88%;
+    border-radius: 0;
+    background: var(--imagen) center / 70% no-repeat var(--recuadro);
+    -webkit-mask: url("img/estrella.svg") center / 100% 100% no-repeat;
+    mask: url("img/estrella.svg") center / 100% 100% no-repeat;
+}
+
+/* Estados */
+.casilla[data-estado="bloqueada"] {
+    color: #6b6b6b;
+}
+
+.casilla[data-estado="bloqueada"]::before {
+    filter: grayscale(1);
+    opacity: 0.45;
+}
+
+/* En las estrellas no se puede usar opacidad (se transparentaría el contorno): se aclara en su lugar. */
+.casilla.estrella[data-estado="bloqueada"]::before {
+    filter: grayscale(1) contrast(0.5) brightness(1.5);
+    opacity: 1;
 }
 
 .casilla[data-estado="lista"] {
-    background: var(--acento);
+    animation: late 1.8s ease-in-out infinite;
 }
 
 .casilla[data-estado="abierta"] {
-    background: transparent;
-    border-color: var(--abierta);
-    color: var(--abierta);
+    box-shadow: 0 0 0 2px var(--titulo);
 }
 
-.casilla[data-estado="bloqueada"] {
-    background: var(--bloqueada);
-    color: #8a8a99;
+.casilla.estrella[data-estado="abierta"] {
+    box-shadow: none;
+    filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--titulo)) drop-shadow(0 0 2px var(--titulo));
+}
+
+/* En las estrellas el resplandor sigue la forma, no el cuadrado. */
+.casilla.estrella[data-estado="lista"] {
+    animation-name: late-estrella;
+}
+
+@keyframes late {
+    50% {
+        box-shadow: 0 0 0 4px rgba(212, 7, 7, 0.35);
+    }
+}
+
+@keyframes late-estrella {
+    50% {
+        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 3px var(--subtitulo));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .casilla[data-estado="lista"] {
+        animation: none;
+        box-shadow: 0 0 0 2px var(--subtitulo);
+    }
+
+    .casilla.estrella[data-estado="lista"] {
+        box-shadow: none;
+        filter: drop-shadow(0 0 0.6px #000) drop-shadow(0 0 2px var(--subtitulo));
+    }
 }
 
 .casilla:focus-visible,
-#cerrar:focus-visible {
-    outline: 3px solid var(--texto);
+#cerrar:focus-visible,
+.volver:focus-visible {
+    outline: 3px solid var(--subtitulo);
     outline-offset: 2px;
 }
 
+.volver {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 16px;
+    color: var(--tinta);
+    opacity: 0.7;
+    text-decoration: none;
+}
+
+/* Ventana del día */
 dialog {
     margin: auto;
     width: calc(100vw - 32px);
@@ -125,20 +221,28 @@ dialog {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 24px 20px;
-    border: none;
+    border: 2px solid var(--titulo);
     border-radius: 24px;
     background: var(--ventana);
-    color: var(--texto);
+    color: var(--tinta);
     text-align: center;
 }
 
 dialog::backdrop {
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.6);
 }
 
 .fecha {
     font-size: 0.85rem;
     opacity: 0.7;
+}
+
+dialog h2 {
+    font-family: 'Kaushan Script', cursive;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--titulo);
 }
 
 .media {
@@ -159,9 +263,9 @@ dialog::backdrop {
     display: inline-block;
     margin-top: 16px;
     padding: 2px 14px;
-    border: 2px dashed var(--abierta);
+    border: 2px dashed var(--subtitulo);
     border-radius: 8px;
-    color: var(--abierta);
+    color: var(--subtitulo);
 }
 
 #cerrar {
@@ -170,30 +274,8 @@ dialog::backdrop {
     margin-top: 20px;
     border: none;
     border-radius: 80px;
-    background: var(--acento);
-    color: var(--texto);
+    background: var(--titulo);
+    color: #fff;
     font-size: 1rem;
     cursor: pointer;
-}
-
-/* Tabletas y computadores */
-@media (min-width: 600px) {
-    main {
-        flex: none;
-    }
-
-    #rejilla {
-        flex: none;
-        grid-template-columns: repeat(6, 1fr);
-        grid-auto-rows: auto;
-    }
-
-    .casilla {
-        aspect-ratio: 1;
-    }
-
-    #cerrar {
-        width: auto;
-        padding: 0 32px;
-    }
 }

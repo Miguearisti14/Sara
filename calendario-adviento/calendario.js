@@ -95,8 +95,15 @@
     function construir() {
         const casillas = [];
         for (let dia = 1; dia <= CONFIG.totalDias; dia++) {
-            const casilla = crear("button", "casilla", String(dia));
+            const forma = DISENO[dia];
+            const casilla = crear("button", "casilla", String(dia).padStart(2, "0"));
             casilla.type = "button";
+            casilla.style.gridColumn = `${forma.col} / span ${forma.ancho || 1}`;
+            casilla.style.gridRow = `${forma.fila} / span ${forma.alto || 1}`;
+            casilla.style.setProperty("--imagen", `url("img/${forma.imagen}")`);
+            if (forma.forma === "estrella") casilla.classList.add("estrella");
+            if (forma.cubrir) casilla.classList.add("cubrir");
+            if (forma.grande || (forma.alto || 1) > 1) casilla.classList.add("grande");
             casilla.addEventListener("click", () => pulsar(casilla, dia));
             pintar(casilla, dia);
             casillas.push(casilla);
