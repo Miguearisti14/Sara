@@ -22,7 +22,7 @@ const CONFIG = {
 const DIAS = {
     1: {
         tipo: "mensaje",
-        titulo: "Empieza la cuenta regresiva",
-        texto: "Cada día de diciembre hay una casilla nueva para ti.",
+        titulo: "Empieza la navidaaad",
+        texto: "Abre un cajonsito cada día y recibe una sorpresa",
     },
 };
