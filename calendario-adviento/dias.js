@@ -35,4 +35,9 @@ const DIAS = {
         titulo: "Vale por:",
         texto: "Un matcha latte",
     },
+    4: {
+        tipo: "mensaje",
+        titulo: "Una pregunta para hoy",
+        texto: "¿Cuál es tu recuerdo favorito de nosotros?",
+    },
 };
