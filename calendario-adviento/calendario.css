@@ -9,9 +9,10 @@
     --cafe: #a0603f;
     --vino: #8c1d35;
     --ciruela: #5c1238;
+    --verde: #1f7a4d;
     --dorado: #ffd65a;
     --titulo: #d6609f;
-    --subtitulo: var(--vino);
+    --subtitulo: var(--verde);
     --tinta: #2a1520;
     --recuadro: var(--ciruela);
     --ventana: #fff7fa;
@@ -180,9 +181,50 @@ h1 {
     --recuadro: var(--ciruela);
 }
 
+.casilla[data-tono="verde"] {
+    --recuadro: var(--verde);
+}
+
 /* Estados: los bloqueados conservan sus colores; el disponible late en dorado y el abierto lleva un aro. */
+/* Las que ya se pueden abrir se sacuden (un meneo corto y una pausa) y laten con un halo dorado. */
 .casilla[data-estado="lista"] {
-    animation: late 1.8s ease-in-out infinite;
+    --giro: 6deg;
+    animation: sacude 2.6s ease-in-out infinite, late 1.8s ease-in-out infinite;
+}
+
+.casilla.grande[data-estado="lista"] {
+    --giro: 2deg;
+}
+
+/* Cada una empieza en un momento distinto para que no se muevan todas a la vez. */
+.casilla[data-estado="lista"]:nth-child(3n + 1) {
+    animation-delay: 0s, 0s;
+}
+
+.casilla[data-estado="lista"]:nth-child(3n + 2) {
+    animation-delay: 0.45s, 0.3s;
+}
+
+.casilla[data-estado="lista"]:nth-child(3n) {
+    animation-delay: 0.9s, 0.6s;
+}
+
+@keyframes sacude {
+    0%, 62%, 100% {
+        transform: rotate(0);
+    }
+
+    66%, 74%, 82% {
+        transform: rotate(calc(-1 * var(--giro)));
+    }
+
+    70%, 78%, 86% {
+        transform: rotate(var(--giro));
+    }
+
+    90% {
+        transform: rotate(0);
+    }
 }
 
 .casilla[data-estado="abierta"] {
@@ -196,7 +238,7 @@ h1 {
 
 /* En las estrellas el resplandor sigue la forma, no el cuadrado. */
 .casilla.estrella[data-estado="lista"] {
-    animation-name: late-estrella;
+    animation-name: sacude, late-estrella;
 }
 
 @keyframes late {
@@ -255,7 +297,7 @@ dialog {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 24px 20px;
-    border: 2px solid var(--rosa);
+    border: 3px double var(--verde);
     border-radius: 24px;
     background: var(--ventana);
     color: var(--tinta);
@@ -297,9 +339,9 @@ dialog h2 {
     display: inline-block;
     margin-top: 16px;
     padding: 2px 14px;
-    border: 2px dashed var(--subtitulo);
+    border: 2px dashed var(--verde);
     border-radius: 8px;
-    color: var(--subtitulo);
+    color: var(--verde);
 }
 
 #cerrar {
