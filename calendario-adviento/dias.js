@@ -78,4 +78,9 @@ const DIAS = {
         titulo: "Para cuando tengas un mal día",
         texto: "No dudes nunca del gran amor que siento por ti. Eres la persona más importante de mi vida, ayer, hoy y siempre. Eres mi prioridad #1 y la mujer por la que siempre voy a dar lo mejor de mí y a la que voy a hacer feliz el resto de la vida.",
     },
+    11: {
+        tipo: "foto",
+        titulo: "Nuestras caras más chistosas",
+        archivo: ["media/dia-11-1.jpg", "media/dia-11-2.jpg", "media/dia-11-3.jpg"],
+    },
 };

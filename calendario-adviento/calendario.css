@@ -377,7 +377,9 @@ dialog h2 {
     width: 82%;
     aspect-ratio: 3 / 4;
     margin: 0;
-    object-fit: cover;
+    /* contain: una foto horizontal se ve completa, con franjas oscuras. */
+    object-fit: contain;
+    background: #000;
     scroll-snap-align: center;
 }
 
