@@ -59,4 +59,9 @@ const DIAS = {
         archivo: "media/dia-7.mp4",
         portada: "media/dia-7.jpg",
     },
+    8: {
+        tipo: "vale",
+        titulo: "Vale por:",
+        texto: "Madelo de:\nFresa\nArándano\nGalleta sal marina y cacao\nNutella",
+    },
 };

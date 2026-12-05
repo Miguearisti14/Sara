@@ -474,6 +474,25 @@ dialog[data-pagina="video"] .pasar {
     font-size: 0.85rem;
 }
 
+.tarjeta.vale.lista {
+    width: 100%;
+}
+
+.vale.lista .tarjeta-texto {
+    width: 68%;
+}
+
+.vale.lista h2 {
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.vale.lista .texto {
+    margin-top: 0;
+    font-size: 0.66rem;
+    line-height: 1.2;
+}
+
 /* Polaroid: el texto va dentro del recuadro oscuro de la foto. */
 .tarjeta.reto {
     width: 72%;

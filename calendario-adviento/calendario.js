@@ -52,6 +52,8 @@
         // Los vales y los retos llevan el título y el texto sobre una imagen (cupón o polaroid).
         if (info.tipo === "vale" || info.tipo === "reto") {
             const tarjeta = crear("div", `tarjeta ${info.tipo}`);
+            // Un texto de varias líneas (una lista) necesita un cupón más grande.
+            if ((info.texto || "").split("\n").length > 2) tarjeta.classList.add("lista");
             const fondo = crear("img", "tarjeta-fondo");
             fondo.src = info.tipo === "vale" ? "img/cupon.png" : "img/polaroid.png";
             fondo.alt = "";
