@@ -96,4 +96,9 @@ const DIAS = {
         imagenAcierto: "media/dia-12-acierto.jpg",
         imagenFallo: "media/dia-12-fallo.jpg",
     },
+    13: {
+        tipo: "vale",
+        titulo: "Vale por:",
+        texto: "Ida a ciclovía y desayunito hecho por mí",
+    },
 };

@@ -54,6 +54,8 @@
             const tarjeta = crear("div", `tarjeta ${info.tipo}`);
             // Un texto de varias líneas (una lista) necesita un cupón más grande.
             if ((info.texto || "").split("\n").length > 2) tarjeta.classList.add("lista");
+            // Una frase larga lleva letra más pequeña para no salirse del margen.
+            else if ((info.texto || "").length > 25) tarjeta.classList.add("largo");
             const fondo = crear("img", "tarjeta-fondo");
             fondo.src = info.tipo === "vale" ? "img/cupon.png" : "img/polaroid.png";
             fondo.alt = "";
