@@ -381,15 +381,15 @@ dialog h2 {
     scroll-snap-align: center;
 }
 
-/* Página del video: se esconden la fecha y el título para que se vea lo más grande posible. */
-dialog[data-pagina="video"] {
+/* Página del video o de las fotos: se esconden la fecha y el título para que se vea lo más grande posible. */
+dialog[data-pagina="grande"] {
     max-height: 94vh;
     max-height: 94dvh;
     padding: 14px 12px;
 }
 
-dialog[data-pagina="video"] #contenido > .fecha,
-dialog[data-pagina="video"] #contenido > h2 {
+dialog[data-pagina="grande"] #contenido > .fecha,
+dialog[data-pagina="grande"] #contenido > h2 {
     display: none;
 }
 
@@ -401,8 +401,31 @@ video.media {
     background: #000;
 }
 
-dialog[data-pagina="video"] #cerrar {
+dialog[data-pagina="grande"] #cerrar {
     margin-top: 8px;
+}
+
+/* Fotos que se pueden guardar: cada una con su botón debajo. */
+.descargable {
+    flex: 0 0 86%;
+    scroll-snap-align: center;
+}
+
+.carrusel .descargable .media,
+.descargable .media {
+    width: 100%;
+    max-height: 64vh;
+    max-height: 64dvh;
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+a.pasar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
 }
 
 .pasar {
@@ -417,7 +440,7 @@ dialog[data-pagina="video"] #cerrar {
     cursor: pointer;
 }
 
-dialog[data-pagina="video"] .pasar {
+dialog[data-pagina="grande"] .pasar {
     min-height: 44px;
     margin-top: 10px;
 }

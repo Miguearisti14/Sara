@@ -72,15 +72,23 @@
                 const foto = crear("img", "media");
                 foto.src = ruta;
                 foto.alt = info.titulo || "";
-                return foto;
+                // Con "descargar", cada foto lleva debajo su botón para guardarla.
+                if (!info.descargar) return foto;
+                const figura = crear("figure", "descargable");
+                const enlace = crear("a", "pasar", "Descargar ↓");
+                enlace.href = ruta;
+                enlace.download = ruta.split("/").pop();
+                figura.append(foto, enlace);
+                return figura;
             });
+            let galeria = fotos[0];
             if (fotos.length > 1) {
-                const carrusel = crear("div", "carrusel");
-                carrusel.append(...fotos);
-                contenido.append(carrusel);
-            } else {
-                contenido.append(fotos[0]);
+                galeria = crear("div", "carrusel");
+                galeria.append(...fotos);
             }
+            // Con "dosPaginas" el texto va primero y las fotos en la segunda página.
+            if (info.dosPaginas) paginas(info.texto, galeria, "fotos");
+            else contenido.append(galeria);
         }
 
         if (info.tipo === "video" && info.archivo) {
@@ -89,9 +97,9 @@
             if (info.portada) video.poster = info.portada;
             video.controls = true;
             video.playsInline = true;
-            if (info.texto) paginas(info.texto, video);
+            if (info.texto) paginas(info.texto, video, "video");
             else contenido.append(video);
-        } else if (info.texto && info.tipo !== "vale" && info.tipo !== "reto") {
+        } else if (info.texto && !info.dosPaginas && info.tipo !== "vale" && info.tipo !== "reto") {
             contenido.append(crear("p", "texto", info.texto));
         }
 
@@ -99,26 +107,26 @@
         ventana.showModal();
     }
 
-    // Un video con mensaje se reparte en dos páginas: primero el texto y después el video en grande.
-    function paginas(texto, video) {
+    // Dos páginas: primero el texto y después el video o las fotos en grande.
+    function paginas(texto, medio, nombre) {
         const primera = crear("div");
         const segunda = crear("div");
-        const ir = crear("button", "pasar", "Ver el video →");
+        const ir = crear("button", "pasar", nombre === "video" ? "Ver el video →" : "Ver las fotos →");
         const volver = crear("button", "pasar", "← Volver al mensaje");
         ir.type = volver.type = "button";
 
-        function cambiar(alVideo) {
-            primera.hidden = alVideo;
-            segunda.hidden = !alVideo;
-            ventana.dataset.pagina = alVideo ? "video" : "";
-            if (!alVideo) video.pause();
-            (alVideo ? volver : ir).focus();
+        function cambiar(alMedio) {
+            primera.hidden = alMedio;
+            segunda.hidden = !alMedio;
+            ventana.dataset.pagina = alMedio ? "grande" : "";
+            if (!alMedio && medio.pause) medio.pause();
+            (alMedio ? volver : ir).focus({ preventScroll: true });
         }
         ir.addEventListener("click", () => cambiar(true));
         volver.addEventListener("click", () => cambiar(false));
 
         primera.append(crear("p", "texto", texto), ir);
-        segunda.append(video, volver);
+        segunda.append(medio, volver);
         segunda.hidden = true;
         contenido.append(primera, segunda);
     }

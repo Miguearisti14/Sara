@@ -7,6 +7,7 @@
 //   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //   portada: opcional para "video": la imagen que se ve antes de darle play
+//   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
 //
 // Ejemplos:
 //   2: { tipo: "foto",  titulo: "Ese día", texto: "...", archivo: "media/dia-2.jpg" },
@@ -63,5 +64,13 @@ const DIAS = {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Madelo de:\nFresa\nArándano\nGalleta sal marina y cacao\nNutella",
+    },
+    9: {
+        tipo: "foto",
+        titulo: "Una hotpresa para ti",
+        texto: "Ábrelo solita",
+        archivo: ["media/dia-9-1.jpg", "media/dia-9-2.jpg", "media/dia-9-3.jpg", "media/dia-9-4.jpg"],
+        dosPaginas: true,
+        descargar: true,
     },
 };
