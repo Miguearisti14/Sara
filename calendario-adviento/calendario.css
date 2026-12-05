@@ -407,6 +407,50 @@ dialog[data-pagina="grande"] #cerrar {
     margin-top: 8px;
 }
 
+/* Trivia */
+.opcion {
+    margin-top: 12px;
+}
+
+.opcion:disabled {
+    cursor: default;
+    opacity: 0.45;
+}
+
+.opcion.bien:disabled {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: #fff;
+    opacity: 1;
+}
+
+.opcion.mal:disabled {
+    text-decoration: line-through;
+}
+
+/* Recuadro del resultado, encima de la ventana del día. */
+dialog.resultado {
+    width: calc(100vw - 64px);
+    max-width: 360px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.resultado .media {
+    max-height: 48vh;
+    max-height: 48dvh;
+    margin: 0 auto 12px;
+}
+
+.resultado .media[hidden] {
+    display: none;
+}
+
+.respuesta {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: var(--tinta);
+}
+
 /* Fotos que se pueden guardar: cada una con su botón debajo. */
 .descargable {
     flex: 0 0 86%;

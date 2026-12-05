@@ -8,6 +8,8 @@
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //   portada: opcional para "video": la imagen que se ve antes de darle play
 //   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
+//   opciones, correcta, acierto, fallo: para "trivia" (correcta debe ser igual a una de las opciones)
+//   imagenAcierto, imagenFallo: fotos opcionales del resultado de la trivia
 //
 // Ejemplos:
 //   2: { tipo: "foto",  titulo: "Ese día", texto: "...", archivo: "media/dia-2.jpg" },
@@ -82,5 +84,16 @@ const DIAS = {
         tipo: "foto",
         titulo: "Nuestras caras más chistosas",
         archivo: ["media/dia-11-1.jpg", "media/dia-11-2.jpg", "media/dia-11-3.jpg"],
+    },
+    12: {
+        tipo: "trivia",
+        titulo: "Trivia musical",
+        texto: "¿De qué canción es esta parte?\n“Prefiero tus labios a cualquier premio”",
+        opciones: ["Reina pepiada", "Yoko", "Griselda"],
+        correcta: "Yoko",
+        acierto: "kiki du yu lov me....",
+        fallo: "kiki du yu heit mi...",
+        imagenAcierto: "media/dia-12-acierto.jpg",
+        imagenFallo: "media/dia-12-fallo.jpg",
     },
 };

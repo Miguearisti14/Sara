@@ -103,8 +103,41 @@
             contenido.append(crear("p", "texto", info.texto));
         }
 
+        if (info.tipo === "trivia") trivia(info);
+
         ventana.dataset.tipo = info.tipo;
         ventana.showModal();
+    }
+
+    // Trivia: al tocar una opción se abre encima un recuadro con el resultado.
+    function trivia(info) {
+        const resultado = crear("dialog", "resultado");
+        const mensaje = crear("p", "respuesta");
+        const seguir = crear("button", "pasar");
+        seguir.type = "button";
+        seguir.addEventListener("click", () => resultado.close());
+        const foto = crear("img", "media");
+        foto.alt = "";
+        resultado.append(foto, mensaje, seguir);
+
+        const botones = info.opciones.map((opcion) => {
+            const boton = crear("button", "pasar opcion", opcion);
+            boton.type = "button";
+            boton.addEventListener("click", () => {
+                const acerto = opcion === info.correcta;
+                boton.classList.add(acerto ? "bien" : "mal");
+                boton.disabled = true;
+                if (acerto) botones.forEach((otro) => { otro.disabled = true; });
+                mensaje.textContent = acerto ? info.acierto : info.fallo;
+                const ruta = acerto ? info.imagenAcierto : info.imagenFallo;
+                foto.hidden = !ruta;
+                if (ruta) foto.src = ruta;
+                seguir.textContent = acerto ? "Listo" : "Volver a intentar";
+                resultado.showModal();
+            });
+            return boton;
+        });
+        contenido.append(...botones, resultado);
     }
 
     // Dos páginas: primero el texto y después el video o las fotos en grande.
