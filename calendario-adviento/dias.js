@@ -73,4 +73,9 @@ const DIAS = {
         dosPaginas: true,
         descargar: true,
     },
+    10: {
+        tipo: "mensaje",
+        titulo: "Para cuando tengas un mal día",
+        texto: "No dudes nunca del gran amor que siento por ti. Eres la persona más importante de mi vida, ayer, hoy y siempre. Eres mi prioridad #1 y la mujer por la que siempre voy a dar lo mejor de mí y a la que voy a hacer feliz el resto de la vida.",
+    },
 };
