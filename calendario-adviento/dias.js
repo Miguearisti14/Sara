@@ -6,6 +6,7 @@
 //   texto:   el mensaje (usa \n para saltar de línea)
 //   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
+//   portada: opcional para "video": la imagen que se ve antes de darle play
 //
 // Ejemplos:
 //   2: { tipo: "foto",  titulo: "Ese día", texto: "...", archivo: "media/dia-2.jpg" },
@@ -50,5 +51,12 @@ const DIAS = {
         tipo: "foto",
         titulo: "¿Recuerdas la primera vez que fui a tu casita?",
         archivo: ["media/dia-6-1.jpg", "media/dia-6-2.jpg", "media/dia-6-3.jpg"],
+    },
+    7: {
+        tipo: "video",
+        titulo: "Noche de velitas",
+        texto: "No podemos prender velitas juntos, pero encenderé una por ti, porque lo que más quiero en este mundo es que Dios y la Virgen siempre te cuiden y te protejan. Eres mi tesoro más preciado.",
+        archivo: "media/dia-7.mp4",
+        portada: "media/dia-7.jpg",
     },
 };

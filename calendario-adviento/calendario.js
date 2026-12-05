@@ -40,6 +40,7 @@
     }
 
     function mostrar(dia) {
+        ventana.dataset.pagina = "";
         const info = DIAS[dia] || {
             tipo: "mensaje",
             titulo: "Un momento",
@@ -83,19 +84,46 @@
         if (info.tipo === "video" && info.archivo) {
             const video = crear("video", "media");
             video.src = info.archivo;
+            if (info.portada) video.poster = info.portada;
             video.controls = true;
             video.playsInline = true;
-            contenido.append(video);
+            if (info.texto) paginas(info.texto, video);
+            else contenido.append(video);
+        } else if (info.texto && info.tipo !== "vale" && info.tipo !== "reto") {
+            contenido.append(crear("p", "texto", info.texto));
         }
-
-        if (info.texto && info.tipo !== "vale" && info.tipo !== "reto") contenido.append(crear("p", "texto", info.texto));
 
         ventana.dataset.tipo = info.tipo;
         ventana.showModal();
     }
 
+    // Un video con mensaje se reparte en dos páginas: primero el texto y después el video en grande.
+    function paginas(texto, video) {
+        const primera = crear("div");
+        const segunda = crear("div");
+        const ir = crear("button", "pasar", "Ver el video →");
+        const volver = crear("button", "pasar", "← Volver al mensaje");
+        ir.type = volver.type = "button";
+
+        function cambiar(alVideo) {
+            primera.hidden = alVideo;
+            segunda.hidden = !alVideo;
+            ventana.dataset.pagina = alVideo ? "video" : "";
+            if (!alVideo) video.pause();
+            (alVideo ? volver : ir).focus();
+        }
+        ir.addEventListener("click", () => cambiar(true));
+        volver.addEventListener("click", () => cambiar(false));
+
+        primera.append(crear("p", "texto", texto), ir);
+        segunda.append(video, volver);
+        segunda.hidden = true;
+        contenido.append(primera, segunda);
+    }
+
     // Letrero para los días que todavía no se pueden abrir.
     function letrero(dia) {
+        ventana.dataset.pagina = "";
         contenido.replaceChildren(
             crear("h2", "", "Wait, todavía nooo"),
             crear("p", "texto", `Esta se abre el ${dia} de diciembre.`)

@@ -292,6 +292,7 @@ h1 {
 }
 
 .casilla:focus-visible,
+.pasar:focus-visible,
 #cerrar:focus-visible,
 .volver:focus-visible {
     outline: 3px solid var(--ciruela);
@@ -378,6 +379,47 @@ dialog h2 {
     margin: 0;
     object-fit: cover;
     scroll-snap-align: center;
+}
+
+/* Página del video: se esconden la fecha y el título para que se vea lo más grande posible. */
+dialog[data-pagina="video"] {
+    max-height: 94vh;
+    max-height: 94dvh;
+    padding: 14px 12px;
+}
+
+dialog[data-pagina="video"] #contenido > .fecha,
+dialog[data-pagina="video"] #contenido > h2 {
+    display: none;
+}
+
+video.media {
+    width: 100%;
+    max-height: 70vh;
+    max-height: 70dvh;
+    margin-top: 0;
+    background: #000;
+}
+
+dialog[data-pagina="video"] #cerrar {
+    margin-top: 8px;
+}
+
+.pasar {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+    border: 2px solid var(--vino);
+    border-radius: 80px;
+    background: transparent;
+    color: var(--vino);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+dialog[data-pagina="video"] .pasar {
+    min-height: 44px;
+    margin-top: 10px;
 }
 
 .texto {
