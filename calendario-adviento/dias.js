@@ -124,4 +124,9 @@ const DIAS = {
         imagenAcierto: "media/dia-16-acierto.jpg",
         imagenFallo: "media/dia-16-fallo.jpg",
     },
+    17: {
+        tipo: "mensaje",
+        titulo: "Hoy es diferente",
+        texto: "Hoy el regalito te lo entrego yo ::)",
+    },
 };
