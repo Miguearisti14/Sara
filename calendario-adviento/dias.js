@@ -101,4 +101,9 @@ const DIAS = {
         titulo: "Vale por:",
         texto: "Ida a ciclovía y desayunito hecho por mí",
     },
+    14: {
+        tipo: "mensaje",
+        titulo: "Mis deseos contigo",
+        texto: "Poder seguir haciéndote reír.\nMuchas festividades juntos.\nMuchos paseítos a tu lado.\nQue me sigas diciendo “amositooo”.\nQue cumplamos todos nuestros sueños.",
+    },
 };
