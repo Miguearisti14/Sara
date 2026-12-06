@@ -134,4 +134,9 @@ const DIAS = {
         titulo: "Isaías 54:10",
         texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
     },
+    19: {
+        tipo: "vale",
+        titulo: "Vale por:",
+        texto: "Una genovesa yopalense",
+    },
 };
