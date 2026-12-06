@@ -496,6 +496,13 @@ dialog[data-pagina="grande"] .pasar {
     white-space: pre-line;
 }
 
+/* Nota de voz. */
+.nota {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+}
+
 /* Lista de puntos (por ejemplo, los deseos). */
 .puntos {
     margin: 16px auto 0;

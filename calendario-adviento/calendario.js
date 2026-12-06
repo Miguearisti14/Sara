@@ -109,6 +109,13 @@
             contenido.append(crear("p", "texto", info.texto));
         }
 
+        if (info.tipo === "audio" && info.archivo) {
+            const audio = crear("audio", "nota");
+            audio.src = info.archivo;
+            audio.controls = true;
+            contenido.append(audio);
+        }
+
         if (info.tipo === "trivia") trivia(info);
 
         ventana.dataset.tipo = info.tipo;
@@ -223,7 +230,10 @@
     document.getElementById("cerrar").addEventListener("click", () => ventana.close());
 
     // Al cerrar, vaciar para que un video no siga sonando.
-    ventana.addEventListener("close", () => contenido.replaceChildren());
+    ventana.addEventListener("close", () => {
+        contenido.querySelectorAll("audio, video").forEach((medio) => medio.pause());
+        contenido.replaceChildren();
+    });
 
     // Si la página quedó abierta de un día para otro, actualizar los bloqueos.
     document.addEventListener("visibilitychange", () => {

@@ -1,10 +1,10 @@
 // Contenido del calendario. Este es el único archivo que necesitas editar para llenar los días.
 //
 // Cada día puede tener:
-//   tipo:    "mensaje", "foto", "video", "vale" (sobre el cupón) o "reto" (sobre la polaroid)
+//   tipo:    "mensaje", "foto", "video", "audio" (nota de voz), "vale" (sobre el cupón) o "reto" (sobre la polaroid)
 //   titulo:  el encabezado de la ventana
 //   texto:   el mensaje (usa \n para saltar de línea)
-//   archivo: solo para "foto" y "video", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
+//   archivo: solo para "foto", "video" y "audio", por ejemplo "media/dia-2.jpg" o "media/dia-5.mp4"
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //   portada: opcional para "video": la imagen que se ve antes de darle play
 //   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
@@ -107,5 +107,10 @@ const DIAS = {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Ida a ciclovía y desayunito hecho por mí",
+    },
+    15: {
+        tipo: "audio",
+        titulo: "Una nota de voz para ti",
+        archivo: "media/dia-15.m4a",
     },
 };
