@@ -113,4 +113,15 @@ const DIAS = {
         titulo: "Una nota de voz para ti",
         archivo: "media/dia-15.m4a",
     },
+    16: {
+        tipo: "trivia",
+        titulo: "Trivia de nosotros",
+        texto: "En nuestra primera llamada, ¿para qué me llamaste?",
+        opciones: ["Solo para verme", "Para mostrarme algo", "Para mostrarme a Emma"],
+        correcta: "Para mostrarme algo",
+        acierto: "Si me amaaas",
+        fallo: "jmmm así que me odias",
+        imagenAcierto: "media/dia-16-acierto.jpg",
+        imagenFallo: "media/dia-16-fallo.jpg",
+    },
 };
