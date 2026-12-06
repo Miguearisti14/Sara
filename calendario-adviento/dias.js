@@ -8,6 +8,7 @@
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //   portada: opcional para "video": la imagen que se ve antes de darle play
 //   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
+//   lista:   true para mostrar cada línea del texto como un punto de lista
 //   opciones, correcta, acierto, fallo: para "trivia" (correcta debe ser igual a una de las opciones)
 //   imagenAcierto, imagenFallo: fotos opcionales del resultado de la trivia
 //
@@ -97,13 +98,14 @@ const DIAS = {
         imagenFallo: "media/dia-12-fallo.jpg",
     },
     13: {
+        tipo: "mensaje",
+        titulo: "Mis deseos contigo",
+        lista: true,
+        texto: "Poder seguir haciéndote reír.\nMuchos paseítos a tu lado.\nQue me sigas diciendo “amositooo”.\nQue cumplamos todos nuestros sueños.\nQue tengas mucha salud.\nQue acumulemos muchos más recuerdos lindos.",
+    },
+    14: {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Ida a ciclovía y desayunito hecho por mí",
-    },
-    14: {
-        tipo: "mensaje",
-        titulo: "Mis deseos contigo",
-        texto: "Poder seguir haciéndote reír.\nMuchas festividades juntos.\nMuchos paseítos a tu lado.\nQue me sigas diciendo “amositooo”.\nQue cumplamos todos nuestros sueños.",
     },
 };

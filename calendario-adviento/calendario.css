@@ -496,6 +496,29 @@ dialog[data-pagina="grande"] .pasar {
     white-space: pre-line;
 }
 
+/* Lista de puntos (por ejemplo, los deseos). */
+.puntos {
+    margin: 16px auto 0;
+    padding: 0;
+    width: fit-content;
+    max-width: 100%;
+    list-style: none;
+    text-align: left;
+}
+
+.puntos li {
+    position: relative;
+    padding-left: 1.3em;
+    margin-bottom: 8px;
+}
+
+.puntos li::before {
+    content: "♥";
+    position: absolute;
+    left: 0;
+    color: var(--rosa);
+}
+
 /* Vales y retos: la imagen tiene fondo blanco, con multiply se funde con la ventana. */
 .tarjeta {
     position: relative;

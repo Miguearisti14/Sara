@@ -101,6 +101,10 @@
             video.playsInline = true;
             if (info.texto) paginas(info.texto, video, "video");
             else contenido.append(video);
+        } else if (info.texto && info.lista) {
+            const lista = crear("ul", "puntos");
+            info.texto.split("\n").forEach((linea) => lista.append(crear("li", "", linea)));
+            contenido.append(lista);
         } else if (info.texto && !info.dosPaginas && info.tipo !== "vale" && info.tipo !== "reto") {
             contenido.append(crear("p", "texto", info.texto));
         }
