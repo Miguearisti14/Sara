@@ -129,4 +129,9 @@ const DIAS = {
         titulo: "Hoy es diferente",
         texto: "Hoy el regalito te lo entrego yo ::)",
     },
+    18: {
+        tipo: "mensaje",
+        titulo: "Isaías 54:10",
+        texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
+    },
 };
