@@ -74,7 +74,6 @@ const DIAS = {
         texto: "Ábrelo solita",
         archivo: ["media/dia-9-1.jpg", "media/dia-9-2.jpg", "media/dia-9-3.jpg", "media/dia-9-4.jpg"],
         dosPaginas: true,
-        descargar: true,
     },
     10: {
         tipo: "mensaje",
