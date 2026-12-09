@@ -24,6 +24,7 @@ const CONFIG = {
     anio: 2026,
     mes: 12,        // diciembre
     totalDias: 24,
+    desbloqueados: [10, 18],   // días que se pueden abrir antes de su fecha
 };
 
 const DIAS = {

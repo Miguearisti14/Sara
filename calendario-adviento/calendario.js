@@ -29,7 +29,7 @@
 
     // Usa la fecha local del dispositivo: cada casilla se abre a medianoche.
     function disponible(dia) {
-        return modoPrueba || new Date() >= new Date(CONFIG.anio, CONFIG.mes - 1, dia);
+        return modoPrueba || CONFIG.desbloqueados.includes(dia) || new Date() >= new Date(CONFIG.anio, CONFIG.mes - 1, dia);
     }
 
     function crear(etiqueta, clase, texto) {
