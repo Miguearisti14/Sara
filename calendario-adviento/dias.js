@@ -10,6 +10,7 @@
 //   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
 //   lista:   true para mostrar cada línea del texto como un punto de lista
 //   opciones, correcta, acierto, fallo: para "trivia" (correcta debe ser igual a una de las opciones)
+//   preguntas: para "preguntas": lista que se pasa una por una, sin respuestas
 //   imagenAcierto, imagenFallo: fotos opcionales del resultado de la trivia
 //
 // Ejemplos:
@@ -137,5 +138,16 @@ const DIAS = {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Una genovesa yopalense",
+    },
+    20: {
+        tipo: "preguntas",
+        titulo: "Nuestro quiz",
+        preguntas: [
+            "¿Qué es lo que hago que te hace sentir más amada?",
+            "Si nos sacaran de un restaurante, ¿por qué creerías que fue?",
+            "¿Qué es algo que esperas que nunca cambie de mí?",
+            "¿Qué es lo más raro que hago, pero que ahora te parece normal?",
+            "¿Cuándo supiste con certeza que yo te amaba?",
+        ],
     },
 };

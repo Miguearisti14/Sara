@@ -117,6 +117,7 @@
         }
 
         if (info.tipo === "trivia") trivia(info);
+        if (info.tipo === "preguntas") preguntas(info.preguntas);
 
         ventana.dataset.tipo = info.tipo;
         ventana.showModal();
@@ -151,6 +152,31 @@
             return boton;
         });
         contenido.append(...botones, resultado);
+    }
+
+    // Preguntas para conversar: una a la vez, sin respuestas, para avanzar o devolverse.
+    function preguntas(lista) {
+        let actual = 0;
+        const numero = crear("p", "fecha");
+        const pregunta = crear("p", "pregunta");
+        pregunta.setAttribute("aria-live", "polite");
+        const atras = crear("button", "pasar", "← Atrás");
+        const adelante = crear("button", "pasar", "Siguiente →");
+        atras.type = adelante.type = "button";
+
+        function pintarPregunta() {
+            numero.textContent = `${actual + 1} de ${lista.length}`;
+            pregunta.textContent = lista[actual];
+            atras.disabled = actual === 0;
+            adelante.disabled = actual === lista.length - 1;
+        }
+        atras.addEventListener("click", () => { actual--; pintarPregunta(); });
+        adelante.addEventListener("click", () => { actual++; pintarPregunta(); });
+
+        const botones = crear("div", "flechas");
+        botones.append(atras, adelante);
+        contenido.append(numero, pregunta, botones);
+        pintarPregunta();
     }
 
     // Dos páginas: primero el texto y después el video o las fotos en grande.

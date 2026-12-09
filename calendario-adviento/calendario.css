@@ -503,6 +503,26 @@ dialog[data-pagina="grande"] .pasar {
     margin-top: 16px;
 }
 
+/* Preguntas para conversar. La altura fija evita que los botones salten. */
+.pregunta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 6.5em;
+    margin: 8px 0;
+    font-size: 1.15rem;
+}
+
+.flechas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.flechas .pasar:disabled {
+    opacity: 0.35;
+}
+
 /* Lista de puntos (por ejemplo, los deseos). */
 .puntos {
     margin: 16px auto 0;
