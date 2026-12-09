@@ -71,11 +71,10 @@ const DIAS = {
         texto: "Madelo de:\nFresa\nArándano\nGalleta sal marina y cacao\nNutella",
     },
     9: {
-        tipo: "foto",
-        titulo: "Una hotpresa para ti",
-        texto: "Ábrelo solita",
-        archivo: ["media/dia-9-1.jpg", "media/dia-9-2.jpg", "media/dia-9-3.jpg", "media/dia-9-4.jpg"],
-        dosPaginas: true,
+        tipo: "mensaje",
+        titulo: "Mis deseos contigo",
+        lista: true,
+        texto: "Poder seguir haciéndote reír.\nMuchos paseítos a tu lado.\nQue me sigas diciendo “amositooo”.\nQue cumplamos todos nuestros sueños.\nQue tengas mucha salud.\nQue acumulemos muchos más recuerdos lindos.",
     },
     10: {
         tipo: "mensaje",
@@ -99,10 +98,11 @@ const DIAS = {
         imagenFallo: "media/dia-12-fallo.jpg",
     },
     13: {
-        tipo: "mensaje",
-        titulo: "Mis deseos contigo",
-        lista: true,
-        texto: "Poder seguir haciéndote reír.\nMuchos paseítos a tu lado.\nQue me sigas diciendo “amositooo”.\nQue cumplamos todos nuestros sueños.\nQue tengas mucha salud.\nQue acumulemos muchos más recuerdos lindos.",
+        tipo: "foto",
+        titulo: "Una hotpresa para ti",
+        texto: "Ábrelo solita",
+        archivo: ["media/dia-9-1.jpg", "media/dia-9-2.jpg", "media/dia-9-3.jpg", "media/dia-9-4.jpg"],
+        dosPaginas: true,
     },
     14: {
         tipo: "vale",
