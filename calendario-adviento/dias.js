@@ -99,9 +99,9 @@ const DIAS = {
         imagenFallo: "media/dia-12-fallo.jpg",
     },
     13: {
-        tipo: "audio",
-        titulo: "Una nota de voz para ti",
-        archivo: "media/dia-15.m4a",
+        tipo: "mensaje",
+        titulo: "Isaías 54:10",
+        texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
     },
     14: {
         tipo: "vale",
@@ -109,6 +109,11 @@ const DIAS = {
         texto: "Ida a ciclovía y desayunito hecho por mí",
     },
     15: {
+        tipo: "audio",
+        titulo: "Una nota de voz para ti",
+        archivo: "media/dia-15.m4a",
+    },
+    16: {
         tipo: "trivia",
         titulo: "Trivia de nosotros",
         texto: "En nuestra primera llamada, ¿para qué me llamaste?",
@@ -118,11 +123,6 @@ const DIAS = {
         fallo: "jmmm así que me odias",
         imagenAcierto: "media/dia-16-acierto.jpg",
         imagenFallo: "media/dia-16-fallo.jpg",
-    },
-    16: {
-        tipo: "mensaje",
-        titulo: "Isaías 54:10",
-        texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
     },
     17: {
         tipo: "mensaje",
