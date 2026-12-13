@@ -114,6 +114,28 @@ const DIAS = {
         archivo: "media/dia-15.m4a",
     },
     16: {
+        tipo: "foto",
+        titulo: "Hoy te espera una dulce navidad",
+        archivo: "media/dia-20.png",
+        ilustracion: true,
+    },
+    17: {
+        tipo: "mensaje",
+        titulo: "Hoy es diferente",
+        texto: "Hoy el regalito te lo entrego yo ::)",
+    },
+    18: {
+        tipo: "foto",
+        titulo: "Navidad, navidad, ácida navidad",
+        archivo: "media/dia-21.png",
+        ilustracion: true,
+    },
+    19: {
+        tipo: "vale",
+        titulo: "Vale por:",
+        texto: "Una genovesa yopalense",
+    },
+    20: {
         tipo: "trivia",
         titulo: "Trivia de nosotros",
         texto: "En nuestra primera llamada, ¿para qué me llamaste?",
@@ -124,17 +146,7 @@ const DIAS = {
         imagenAcierto: "media/dia-16-acierto.jpg",
         imagenFallo: "media/dia-16-fallo.jpg",
     },
-    17: {
-        tipo: "mensaje",
-        titulo: "Hoy es diferente",
-        texto: "Hoy el regalito te lo entrego yo ::)",
-    },
-    18: {
-        tipo: "vale",
-        titulo: "Vale por:",
-        texto: "Una genovesa yopalense",
-    },
-    19: {
+    21: {
         tipo: "preguntas",
         titulo: "Nuestro quiz",
         preguntas: [
@@ -144,17 +156,5 @@ const DIAS = {
             "¿Qué es lo más raro que hago, pero que ahora te parece normal?",
             "¿Cuándo supiste con certeza que yo te amaba?",
         ],
-    },
-    20: {
-        tipo: "foto",
-        titulo: "Hoy te espera una dulce navidad",
-        archivo: "media/dia-20.png",
-        ilustracion: true,
-    },
-    21: {
-        tipo: "foto",
-        titulo: "Navidad, navidad, ácida navidad",
-        archivo: "media/dia-21.png",
-        ilustracion: true,
     },
 };
