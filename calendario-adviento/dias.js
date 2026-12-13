@@ -157,4 +157,10 @@ const DIAS = {
             "¿Cuándo supiste con certeza que yo te amaba?",
         ],
     },
+    22: {
+        tipo: "foto",
+        titulo: "Un tulipán de Medellín a Yopal",
+        archivo: "media/dia-22.jpg",
+        ilustracion: true,
+    },
 };
