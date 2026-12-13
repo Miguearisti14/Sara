@@ -98,23 +98,16 @@ const DIAS = {
         imagenFallo: "media/dia-12-fallo.jpg",
     },
     13: {
-        tipo: "foto",
-        titulo: "Una hotpresa para ti",
-        texto: "Ábrelo solita",
-        archivo: ["media/dia-9-1.jpg", "media/dia-9-2.jpg", "media/dia-9-3.jpg", "media/dia-9-4.jpg"],
-        dosPaginas: true,
-    },
-    14: {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Ida a ciclovía y desayunito hecho por mí",
     },
-    15: {
+    14: {
         tipo: "audio",
         titulo: "Una nota de voz para ti",
         archivo: "media/dia-15.m4a",
     },
-    16: {
+    15: {
         tipo: "trivia",
         titulo: "Trivia de nosotros",
         texto: "En nuestra primera llamada, ¿para qué me llamaste?",
@@ -125,22 +118,22 @@ const DIAS = {
         imagenAcierto: "media/dia-16-acierto.jpg",
         imagenFallo: "media/dia-16-fallo.jpg",
     },
-    17: {
+    16: {
         tipo: "mensaje",
         titulo: "Hoy es diferente",
         texto: "Hoy el regalito te lo entrego yo ::)",
     },
-    18: {
+    17: {
         tipo: "mensaje",
         titulo: "Isaías 54:10",
         texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
     },
-    19: {
+    18: {
         tipo: "vale",
         titulo: "Vale por:",
         texto: "Una genovesa yopalense",
     },
-    20: {
+    19: {
         tipo: "preguntas",
         titulo: "Nuestro quiz",
         preguntas: [
