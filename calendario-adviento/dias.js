@@ -8,6 +8,7 @@
 //            (en "foto" también puede ser una lista: ["media/a.jpg", "media/b.jpg"])
 //   portada: opcional para "video": la imagen que se ve antes de darle play
 //   dosPaginas, descargar: opcionales para "foto": texto primero y fotos después; botón para guardarlas
+//   ilustracion: true para "foto": dibujo de fondo blanco que se funde con la ventana
 //   lista:   true para mostrar cada línea del texto como un punto de lista
 //   opciones, correcta, acierto, fallo: para "trivia" (correcta debe ser igual a una de las opciones)
 //   preguntas: para "preguntas": lista que se pasa una por una, sin respuestas
@@ -143,5 +144,11 @@ const DIAS = {
             "¿Qué es lo más raro que hago, pero que ahora te parece normal?",
             "¿Cuándo supiste con certeza que yo te amaba?",
         ],
+    },
+    20: {
+        tipo: "foto",
+        titulo: "Hoy te espera una dulce navidad",
+        archivo: "media/dia-20.png",
+        ilustracion: true,
     },
 };

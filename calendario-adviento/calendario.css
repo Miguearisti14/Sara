@@ -357,6 +357,13 @@ dialog h2 {
     border-radius: 12px;
 }
 
+/* Dibujo de fondo blanco: con multiply se funde con la ventana. */
+.media.ilustracion {
+    width: 40%;
+    mix-blend-mode: multiply;
+    border-radius: 0;
+}
+
 /* Varias fotos: se pasan de lado y la siguiente asoma un poco. */
 .carrusel {
     display: flex;

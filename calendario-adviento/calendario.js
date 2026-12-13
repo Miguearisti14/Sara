@@ -74,6 +74,7 @@
                 const foto = crear("img", "media");
                 foto.src = ruta;
                 foto.alt = info.titulo || "";
+                if (info.ilustracion) foto.classList.add("ilustracion");
                 // Con "descargar", cada foto lleva debajo su botón para guardarla.
                 if (!info.descargar) return foto;
                 const figura = crear("figure", "descargable");
