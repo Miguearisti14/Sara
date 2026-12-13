@@ -151,4 +151,10 @@ const DIAS = {
         archivo: "media/dia-20.png",
         ilustracion: true,
     },
+    21: {
+        tipo: "foto",
+        titulo: "Navidad, navidad, ácida navidad",
+        archivo: "media/dia-21.png",
+        ilustracion: true,
+    },
 };
