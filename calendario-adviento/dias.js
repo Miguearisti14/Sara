@@ -98,14 +98,14 @@ const DIAS = {
         imagenFallo: "media/dia-12-fallo.jpg",
     },
     13: {
-        tipo: "vale",
-        titulo: "Vale por:",
-        texto: "Ida a ciclovía y desayunito hecho por mí",
-    },
-    14: {
         tipo: "audio",
         titulo: "Una nota de voz para ti",
         archivo: "media/dia-15.m4a",
+    },
+    14: {
+        tipo: "vale",
+        titulo: "Vale por:",
+        texto: "Ida a ciclovía y desayunito hecho por mí",
     },
     15: {
         tipo: "trivia",
@@ -120,13 +120,13 @@ const DIAS = {
     },
     16: {
         tipo: "mensaje",
-        titulo: "Hoy es diferente",
-        texto: "Hoy el regalito te lo entrego yo ::)",
+        titulo: "Isaías 54:10",
+        texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
     },
     17: {
         tipo: "mensaje",
-        titulo: "Isaías 54:10",
-        texto: "“Las montañas podrán cambiar de lugar, los cerros podrán venirse abajo, pero mi amor por ti no cambiará. Siempre estaré a tu lado y juntos viviremos en paz.”",
+        titulo: "Hoy es diferente",
+        texto: "Hoy el regalito te lo entrego yo ::)",
     },
     18: {
         tipo: "vale",
