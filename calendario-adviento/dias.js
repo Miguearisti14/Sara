@@ -163,4 +163,9 @@ const DIAS = {
         archivo: "media/dia-22.jpg",
         ilustracion: true,
     },
+    23: {
+        tipo: "foto",
+        titulo: "Nuestras fotos en videollamada",
+        archivo: ["media/dia-23-1.jpg", "media/dia-23-2.jpg", "media/dia-23-3.jpg", "media/dia-23-4.jpg", "media/dia-23-5.jpg"],
+    },
 };
