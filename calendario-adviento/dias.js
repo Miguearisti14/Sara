@@ -12,6 +12,7 @@
 //   lista:   true para mostrar cada línea del texto como un punto de lista
 //   opciones, correcta, acierto, fallo: para "trivia" (correcta debe ser igual a una de las opciones)
 //   preguntas: para "preguntas": lista que se pasa una por una, sin respuestas
+//   pantallas: para "wrapped": historias a pantalla completa (fondo, arriba, numero, grande, lista, apodos, cancion, foto, fotos, completas, abajo)
 //   imagenAcierto, imagenFallo: fotos opcionales del resultado de la trivia
 //
 // Ejemplos:
@@ -167,5 +168,23 @@ const DIAS = {
         tipo: "foto",
         titulo: "Nuestras fotos en videollamada",
         archivo: ["media/dia-23-1.jpg", "media/dia-23-2.jpg", "media/dia-23-3.jpg", "media/dia-23-4.jpg", "media/dia-23-5.jpg"],
+    },
+    24: {
+        tipo: "wrapped",
+        titulo: "Feliz Nochebuena",
+        texto: "Te preparé el resumen de nuestro año.",
+        // fondo: "vino", "rosa", "cafe", "ciruela" o "verde"
+        pantallas: [
+            { fondo: "vino", arriba: "Nuestro 2026", foto: "media/dia-24-portada.jpg", abajo: "Toca para avanzar" },
+            { fondo: "rosa", arriba: "Desde el 17 de mayo llevamos", numero: 221, abajo: "días siendo tú y yo", fotos: ["media/dia-24-17mayo.jpg"] },
+            { fondo: "verde", arriba: "Nos hemos visto", numero: 183, abajo: "días.\nBueno, masomenos jijijij", completas: true, fotos: ["media/dia-24-vistos-1.jpg", "media/dia-24-vistos-2.jpg"] },
+            { fondo: "ciruela", arriba: "He pasado viendo tu hermosa carita en videollamada", numero: 442, abajo: "horas", fotos: [{ src: "media/dia-23-3.jpg", pos: "center bottom" }, { src: "media/dia-23-4.jpg", pos: "center bottom" }] },
+            { fondo: "cafe", arriba: "Entre Medellín y Yopal hay unos", numero: 365, abajo: "kilómetros en línea recta.\nY te amo en cada uno de ellos.", fotos: ["media/dia-6-2.jpg"] },
+            { fondo: "vino", arriba: "Nuestra canción del año", cancion: { titulo: "Reina Pepiada", artista: "Álvaro Díaz", portada: "media/dia-24-album.jpg" } },
+            { fondo: "rosa", arriba: "Nuestro top de palabras", lista: ["beshito", "tabien", "testaño", "metopeche"], fotos: ["media/dia-11-1.jpg"] },
+            { fondo: "verde", arriba: "Nuestros apodos", apodos: ["sushi burrito", "muffin burrito", "papatin", "amosito", "papa mala", "papita"], fotos: ["media/dia-11-3.jpg"] },
+            { fondo: "ciruela", arriba: "Mi top 3 de ti", lista: ["Tu carita hermosa", "Tu voz mimada", "Tu espontaneidad"], fotos: ["media/dia-23-5.jpg"] },
+            { fondo: "verde", grande: "Feliz Navidad, amor", abajo: "Gracias por este año.\nEres mi tesoro más preciado\ny quiero muchos wrapped más contigo.", fotos: ["media/dia-24-portada.jpg"] },
+        ],
     },
 };

@@ -118,6 +118,13 @@
         }
 
         if (info.tipo === "trivia") trivia(info);
+        if (info.tipo === "wrapped") {
+            const { historia, abrir } = crearWrapped(info.pantallas);
+            const ver = crear("button", "pasar", "Ver nuestro wrapped ▶");
+            ver.type = "button";
+            ver.addEventListener("click", abrir);
+            contenido.append(ver, historia);
+        }
         if (info.tipo === "preguntas") preguntas(info.preguntas);
 
         ventana.dataset.tipo = info.tipo;
