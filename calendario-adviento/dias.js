@@ -29,6 +29,14 @@ const CONFIG = {
     desbloqueados: [],   // días que se pueden abrir antes de su fecha
 };
 
+// Cajón sorpresa: aparece al volver al calendario después de abrir el día 24.
+const CAJON = {
+    dia: 25,        // desde qué día de diciembre se puede abrir
+    titulo: "Feliz cumpleaños de Diosito",
+    texto: "Raspa el envoltorio para descubrir tu regalo",
+    premio: "Vale por:\nun día de spa y relajación",   // lo que aparece al raspar (usa \n para saltar de línea)
+};
+
 const DIAS = {
     1: {
         tipo: "mensaje",

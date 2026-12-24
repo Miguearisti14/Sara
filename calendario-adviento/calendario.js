@@ -241,6 +241,14 @@
         mostrar(dia);
     }
 
+    const { cajon, actualizar: actualizarCajon } = crearCajon({
+        ventana,
+        contenido,
+        visto: () => abiertos.has(CONFIG.totalDias),
+        disponible,
+    });
+    rejilla.after(cajon);
+
     function construir() {
         const casillas = [];
         for (let dia = 1; dia <= CONFIG.totalDias; dia++) {
@@ -259,6 +267,7 @@
             casillas.push(casilla);
         }
         rejilla.replaceChildren(...casillas);
+        actualizarCajon();
     }
 
     document.getElementById("cerrar").addEventListener("click", () => ventana.close());
@@ -267,6 +276,12 @@
     ventana.addEventListener("close", () => {
         contenido.querySelectorAll("audio, video").forEach((medio) => medio.pause());
         contenido.replaceChildren();
+        // La primera vez que aparece el cajón, se anima y se lleva la vista hasta él.
+        if (actualizarCajon()) {
+            cajon.classList.add("nuevo");
+            cajon.addEventListener("animationend", () => cajon.classList.remove("nuevo"), { once: true });
+            cajon.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
     });
 
     // Si la página quedó abierta de un día para otro, actualizar los bloqueos.

@@ -1,0 +1,116 @@
+/* Cajón sorpresa: un cajón de madera con moño y tirador. */
+.cajon {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    margin-top: 28px;
+    padding: 26px 16px 18px;
+    border: 4px solid #6e3d26;
+    border-radius: 16px;
+    background: repeating-linear-gradient(176deg, #a0603f 0 14px, #955839 14px 17px);
+    box-shadow: inset 0 0 0 3px var(--dorado), 0 8px 18px rgba(60, 25, 10, 0.35);
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(40, 0, 20, 0.8);
+    cursor: pointer;
+}
+
+.cajon[hidden] {
+    display: none;
+}
+
+.cajon-mono {
+    position: absolute;
+    top: -26px;
+    font-size: 2.4rem;
+}
+
+.cajon-titulo {
+    font-family: 'Kaushan Script', cursive;
+    font-size: 1.6rem;
+}
+
+.cajon-nota {
+    font-size: 1.05rem;
+    /* Cifras del mismo ancho para que el reloj no baile. */
+    font-variant-numeric: tabular-nums;
+}
+
+.cajon-tirador {
+    width: 64px;
+    height: 14px;
+    margin-top: 8px;
+    border-radius: 80px;
+    background: var(--dorado);
+    box-shadow: 0 3px 0 #9a7420;
+}
+
+.cajon.nuevo {
+    animation: cajon-entra 0.8s ease-out;
+}
+
+.cajon[data-estado="lista"]:not(.nuevo) {
+    animation: late 1.8s ease-in-out infinite;
+}
+
+.cajon:focus-visible,
+.rasca-capa:focus-visible {
+    outline: 3px solid var(--ciruela);
+    outline-offset: 3px;
+}
+
+@keyframes cajon-entra {
+    0% { transform: scale(0.3); opacity: 0; }
+    70% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* Rasca y descubre: el premio debajo y la capa dorada encima. */
+.rasca {
+    position: relative;
+    margin-top: 16px;
+    border: 2px dashed var(--vino);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.rasca-premio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 210px;
+    padding: 8px 0;
+}
+
+.rasca-premio .tarjeta.vale {
+    width: 96%;
+    margin: 0 auto;
+}
+
+.rasca-capa {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    /* Que al raspar no se desplace la página. */
+    touch-action: none;
+    transition: opacity 0.6s;
+}
+
+.rasca-capa.lista {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cajon.nuevo,
+    .cajon[data-estado="lista"]:not(.nuevo) {
+        animation: none;
+    }
+}
