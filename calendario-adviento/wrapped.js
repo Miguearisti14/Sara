@@ -79,7 +79,19 @@ function crearWrapped(pantallas) {
         if (pantalla.grande) piezas.push(nodo("p", "wrapped-grande", pantalla.grande));
         if (pantalla.lista) {
             const lista = nodo("ol", "wrapped-lista");
-            pantalla.lista.forEach((linea) => lista.append(nodo("li", "", linea)));
+            // Cada línea es un texto, o { texto, foto, pos, completa } para una minifoto a la derecha.
+            pantalla.lista.forEach((dato) => {
+                const { texto, foto, pos, completa } = typeof dato === "string" ? { texto: dato } : dato;
+                const li = nodo("li", "", texto);
+                if (foto) {
+                    const mini = nodo("img", completa ? "wrapped-mini completa" : "wrapped-mini");
+                    mini.src = foto;
+                    mini.alt = "";
+                    if (pos) mini.style.objectPosition = pos;
+                    li.append(mini);
+                }
+                lista.append(li);
+            });
             piezas.push(lista);
         }
         if (pantalla.cancion) piezas.push(tarjetaCancion(pantalla.cancion));
@@ -97,7 +109,12 @@ function crearWrapped(pantallas) {
                 const { src, pos } = typeof dato === "string" ? { src: dato } : dato;
                 const foto = nodo("img");
                 if (pantalla.completas) {
-                    foto.addEventListener("load", () => { foto.style.flexGrow = foto.naturalWidth / foto.naturalHeight; });
+                    foto.addEventListener("load", () => {
+                        const forma = foto.naturalWidth / foto.naturalHeight;
+                        foto.style.flexGrow = forma;
+                        // Tope de altura para que las fotos verticales quepan en la pantalla.
+                        foto.style.maxWidth = `calc(${forma * 36}dvh + 10px)`;
+                    });
                 }
                 foto.src = src;
                 foto.alt = "";

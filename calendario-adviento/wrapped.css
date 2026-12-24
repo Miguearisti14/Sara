@@ -113,6 +113,30 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
     color: var(--dorado);
 }
 
+/* Minifotos en zigzag: una a la derecha y la siguiente más adentro. */
+.wrapped-mini {
+    width: min(76px, 11dvh);
+    height: min(76px, 11dvh);
+    margin-left: auto;
+    object-fit: cover;
+    background: white;
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 30%);
+    rotate: 5deg;
+}
+
+/* Sin recorte: el marco toma la forma de la foto. */
+.wrapped-mini.completa {
+    width: auto;
+    height: min(112px, 15dvh);
+    /* Se montan un poco en vertical: el zigzag deja el espacio a los lados. */
+    margin-block: -12px;
+}
+
+.wrapped-lista li:nth-child(even) .wrapped-mini { margin-right: min(86px, 13dvh); rotate: -5deg; }
+.wrapped-lista li:has(.wrapped-mini) { padding: 2px 0; }
+
 /* Tarjeta de canción. */
 .wrapped-cancion {
     width: 100%;
