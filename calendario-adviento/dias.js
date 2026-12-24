@@ -205,6 +205,18 @@ const DIAS = {
                 { src: "media/dia-24-random-11.jpg", pos: "50% 35%" },
                 { src: "media/dia-24-random-12.jpg", pos: "50% 35%" },
             ], abajo: "Toca una para verla" },
+            // Mapa: x, y es el sitio real; dx, dy corre el pin para que no se monten.
+            { fondo: "verde", arriba: "Nuestros lugares en Medellín", mapa: [
+                { nombre: "Mozzafiato", x: 97.2, y: 42.0, dx: 52, dy: -12, fotos: ["media/dia-24-mozzafiato-1.jpg", "media/dia-24-mozzafiato-2.jpg", "media/dia-24-mozzafiato-3.jpg", "media/dia-24-mozzafiato-4.jpg", "media/dia-24-mozzafiato-5.jpg"] },
+                { nombre: "Palma Grande", x: 227.5, y: 151.7, dx: 0, dy: 0, fotos: ["media/dia-24-palmagrande-1.jpg", "media/dia-24-palmagrande-2.jpg", "media/dia-24-palmagrande-3.jpg", "media/dia-24-palmagrande-4.jpg", "media/dia-24-palmagrande-5.jpg"] },
+                { nombre: "El Centro", x: 200.7, y: 29.9, dx: 40, dy: 6, fotos: ["media/dia-24-centro-1.jpg", "media/dia-24-centro-2.jpg", "media/dia-24-centro-3.jpg", "media/dia-24-centro-4.jpg"] },
+                { nombre: "Clandestino", x: 189.4, y: 179.7, dx: 12, dy: 34, fotos: ["media/dia-24-clandestino-1.jpg", "media/dia-24-clandestino-2.jpg"] },
+                { nombre: "UPB", x: 118.6, y: 62.6, dx: -55, dy: 6, fotos: ["media/dia-24-upb-1.jpg", "media/dia-24-upb-2.jpg", "media/dia-24-upb-3.jpg", "media/dia-24-upb-4.jpg", "media/dia-24-upb-5.jpg", "media/dia-24-upb-6.jpg", "media/dia-24-upb-7.jpg", "media/dia-24-upb-8.jpg", "media/dia-24-upb-9.jpg"] },
+                { nombre: "Unicentro", x: 127.9, y: 66.5, dx: 52, dy: 22, fotos: ["media/dia-24-unicentro-1.jpg", "media/dia-24-unicentro-2.jpg", "media/dia-24-unicentro-3.jpg", "media/dia-24-unicentro-4.jpg", "media/dia-24-unicentro-5.jpg"] },
+                { nombre: "Viva Envigado", x: 110.1, y: 317.7, dx: -45, dy: -30, fotos: ["media/dia-24-viva-1.jpg", "media/dia-24-viva-2.jpg", "media/dia-24-viva-3.jpg", "media/dia-24-viva-4.jpg", "media/dia-24-viva-5.jpg", "media/dia-24-viva-6.jpg", "media/dia-24-viva-7.jpg", "media/dia-24-viva-8.jpg", "media/dia-24-viva-9.jpg"] },
+                { nombre: "City Plaza", x: 180.1, y: 366.7, dx: -35, dy: 26, fotos: ["media/dia-24-cityplaza-1.jpg", "media/dia-24-cityplaza-2.jpg", "media/dia-24-cityplaza-3.jpg", "media/dia-24-cityplaza-4.jpg", "media/dia-24-cityplaza-5.jpg"] },
+                { nombre: "Nativo Arena", x: 192.5, y: 357.8, dx: 42, dy: -34, fotos: ["media/dia-24-nativo-1.jpg", "media/dia-24-nativo-2.jpg", "media/dia-24-nativo-3.jpg", "media/dia-24-nativo-4.jpg", "media/dia-24-nativo-5.jpg", "media/dia-24-nativo-6.jpg", "media/dia-24-nativo-7.jpg", "media/dia-24-nativo-8.jpg", "media/dia-24-nativo-9.jpg", "media/dia-24-nativo-10.jpg", "media/dia-24-nativo-11.jpg", "media/dia-24-nativo-12.jpg"] },
+            ], abajo: "Toca un punto" },
             { fondo: "vino", arriba: "La estrella invitada:", grande: "Nuestra hija, Emma!!!", collage: true,
               fotos: ["media/dia-24-emma-2.jpg", "media/dia-24-emma-1.jpg", "media/dia-24-emma-3.jpg", "media/dia-24-emma-4.jpg", "media/dia-24-emma-5.jpg"] },
             { fondo: "verde", grande: "Feliz Navidad, amor", video: "media/dia-24-mensaje.mp4", portada: "media/dia-24-mensaje.jpg" },

@@ -462,6 +462,70 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
 .wrapped-visor[hidden] { display: none; }
 .wrapped-visor img { max-width: 100%; max-height: 100%; border: 6px solid #fff; border-radius: 8px; }
 
+/* Mapa de lugares. */
+.wrapped-mapa {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 44dvh);
+    aspect-ratio: 300 / 420;
+    flex-shrink: 0;
+    border: 5px solid #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
+}
+
+.wrapped-mapa .pin { cursor: pointer; }
+.wrapped-mapa line { stroke: #7a1f3d; stroke-width: 1.5; }
+.wrapped-mapa .sitio { fill: #7a1f3d; }
+.wrapped-mapa .boton { fill: #c2185b; stroke: #fff; stroke-width: 2.5; }
+.wrapped-mapa .corazon { fill: #fff; }
+.wrapped-mapa text {
+    fill: #4a0f2a;
+    stroke: #fff;
+    stroke-width: 3.5;
+    paint-order: stroke;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.wrapped-ficha {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    padding: 60px 24px;
+    overflow-y: auto;
+    border: 0;
+    background: rgb(0 0 0 / 90%);
+    color: #fff;
+    cursor: pointer;
+}
+
+.wrapped-ficha[hidden] { display: none; }
+
+.wrapped-salir {
+    display: none;
+    position: absolute;
+    top: max(14px, env(safe-area-inset-top));
+    right: 14px;
+    z-index: 6;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: #4a0f2a;
+    font-size: 1.3rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 40%);
+    cursor: pointer;
+}
+
+.wrapped-ficha:not([hidden]) ~ .wrapped-salir { display: block; }
+.wrapped-ficha .contenido { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.wrapped-ficha strong { font-size: 1.5rem; }
+.wrapped-ficha img { max-width: 100%; max-height: 62dvh; border: 6px solid #fff; border-radius: 8px; }
+
 .wrapped-otra {
     position: relative;
     z-index: 2;

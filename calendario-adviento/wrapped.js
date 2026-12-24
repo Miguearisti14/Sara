@@ -57,9 +57,54 @@ function crearWrapped(pantallas, musica) {
         return tarjeta;
     }
 
+    // Mapa con un pin por lugar; al tocarlo se abren sus fotos.
+    function dibujarMapa(lugares) {
+        const svgEl = (etiqueta, atributos) => {
+            const elemento = document.createElementNS("http://www.w3.org/2000/svg", etiqueta);
+            Object.entries(atributos).forEach(([nombre, valor]) => elemento.setAttribute(nombre, valor));
+            return elemento;
+        };
+        const mapa = svgEl("svg", { viewBox: "0 0 300 420", class: "wrapped-mapa" });
+        mapa.append(svgEl("image", { href: "img/mapa-medellin.svg", width: 300, height: 420 }));
+        lugares.forEach((lugar) => {
+            const x = lugar.x + lugar.dx;
+            const y = lugar.y + lugar.dy;
+            const pin = svgEl("g", { class: "pin", role: "button", tabindex: 0, "aria-label": lugar.nombre });
+            const nombre = svgEl("text", { x, y: y + 24, "text-anchor": "middle" });
+            nombre.textContent = lugar.nombre;
+            pin.append(
+                svgEl("line", { x1: lugar.x, y1: lugar.y, x2: x, y2: y }),
+                svgEl("circle", { class: "sitio", cx: lugar.x, cy: lugar.y, r: 3 }),
+                svgEl("circle", { class: "boton", cx: x, cy: y, r: 13 }),
+                svgEl("path", { class: "corazon", d: `M${x} ${y + 6}c-12-8-6-15 0-9c6-6 12 1 0 9z` }),
+                nombre
+            );
+            pin.addEventListener("click", () => abrirLugar(lugar));
+            pin.addEventListener("keydown", (evento) => {
+                if (evento.key === "Enter" || evento.key === " ") abrirLugar(lugar);
+            });
+            mapa.append(pin);
+        });
+        return mapa;
+    }
+
+    function abrirLugar({ nombre, fotos }) {
+        const imagenes = fotos.map((src) => {
+            const foto = nodo("img");
+            foto.src = src;
+            foto.alt = "";
+            return foto;
+        });
+        if (!imagenes.length) imagenes.push(nodo("span", "vacio", "Pronto habrá fotos aquí"));
+        fichaContenido.replaceChildren(nodo("strong", "", nombre), ...imagenes);
+        ficha.hidden = false;
+        ficha.scrollTop = 0;
+    }
+
     function pintar() {
         cancelAnimationFrame(cuadro);
         visor.hidden = true;
+        ficha.hidden = true;
         const pantalla = pantallas[actual];
         historia.dataset.fondo = pantalla.fondo;
         [...barras.children].forEach((barra, i) => barra.classList.toggle("vista", i <= actual));
@@ -141,6 +186,7 @@ function crearWrapped(pantallas, musica) {
             });
             piezas.push(album);
         }
+        if (pantalla.mapa) piezas.push(dibujarMapa(pantalla.mapa));
         if (pantalla.abajo) piezas.push(nodo("p", "wrapped-abajo", pantalla.abajo));
         if (pantalla.fotos) {
             // Con "completas" cada marco toma la forma de su foto y quedan de la misma altura.
@@ -234,7 +280,17 @@ function crearWrapped(pantallas, musica) {
     visor.append(visorFoto);
     visor.hidden = true;
 
+    // Fotos de un lugar del mapa: se cierra al tocar.
+    const ficha = boton("wrapped-ficha", "", "Cerrar lugar", () => { ficha.hidden = true; });
+    const fichaContenido = nodo("span", "contenido");
+    ficha.append(fichaContenido);
+    ficha.hidden = true;
+    // La X va fuera de la ficha para que no se mueva al bajar por las fotos.
+    const salir = boton("wrapped-salir", "✕", "Salir de las fotos", () => { ficha.hidden = true; });
+
     historia.append(
+        ficha,
+        salir,
         visor,
         adorno,
         barras,
