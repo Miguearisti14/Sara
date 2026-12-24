@@ -1,6 +1,6 @@
 // Wrapped a pantalla completa, al estilo de las historias: tocar a la derecha avanza
 // y en el tercio izquierdo se devuelve. El contenido de las pantallas está en dias.js.
-function crearWrapped(pantallas) {
+function crearWrapped(pantallas, musica) {
     const nodo = (etiqueta, clase, texto) => {
         const elemento = document.createElement(etiqueta);
         if (clase) elemento.className = clase;
@@ -98,12 +98,35 @@ function crearWrapped(pantallas) {
         if (pantalla.apodos) {
             const apodos = nodo("ul", "wrapped-apodos");
             pantalla.apodos.forEach((apodo) => apodos.append(nodo("li", "", apodo)));
-            piezas.push(apodos);
+            // Con "arbol" los apodos (seis: 1, 2 y 3 por fila) forman un arbolito con estrella.
+            if (pantalla.arbol) {
+                apodos.classList.add("arbol");
+                const arbol = nodo("div", "wrapped-arbol");
+                arbol.innerHTML = '<svg class="estrella" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.600l-6.4 3.500 1.4-7.100-5.3-5 7.2-.9z"/></svg>';
+                arbol.append(apodos, nodo("span", "tronco"));
+                piezas.push(arbol);
+            } else {
+                piezas.push(apodos);
+            }
+        }
+        if (pantalla.video) {
+            const video = nodo("video", "wrapped-video");
+            video.src = pantalla.video;
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            if (pantalla.portada) video.poster = pantalla.portada;
+            // La canción se calla mientras suena el video y vuelve al pausarlo o salir.
+            video.addEventListener("play", () => { if (audio) audio.pause(); });
+            video.addEventListener("pause", () => {
+                if (audio && historia.open && !silenciada && !document.hidden) reproducir();
+            });
+            piezas.push(video);
         }
         if (pantalla.abajo) piezas.push(nodo("p", "wrapped-abajo", pantalla.abajo));
         if (pantalla.fotos) {
             // Con "completas" cada marco toma la forma de su foto y quedan de la misma altura.
-            const fila = nodo("div", pantalla.completas ? "wrapped-fotos completas" : "wrapped-fotos");
+            const fila = nodo("div", pantalla.collage ? "wrapped-fotos collage" : pantalla.completas ? "wrapped-fotos completas" : "wrapped-fotos");
             pantalla.fotos.forEach((dato) => {
                 // Cada foto es una ruta, o { src, pos } para elegir qué parte se ve al recortar.
                 const { src, pos } = typeof dato === "string" ? { src: dato } : dato;
@@ -131,6 +154,36 @@ function crearWrapped(pantallas) {
         esquinas.forEach((esquina, i) => {
             esquina.src = `img/${ADORNOS[(actual * 2 + i) % ADORNOS.length]}.svg`;
         });
+    }
+
+    // Canción de fondo (opcional). Arranca al abrir, que es un toque de ella, y para al cerrar.
+    let audio = null;
+    let sonido = null;
+    let silenciada = false;
+    if (musica) {
+        audio = new Audio(musica);
+        audio.loop = true;
+        audio.preload = "none";
+        sonido = boton("wrapped-sonido", "♫", "Silenciar la música", () => {
+            silenciada = !audio.paused;
+            if (silenciada) audio.pause();
+            else reproducir();
+        });
+        // El botón refleja si de verdad está sonando (el teléfono puede bloquear el inicio).
+        const reflejar = () => {
+            sonido.classList.toggle("apagada", audio.paused);
+            sonido.setAttribute("aria-label", audio.paused ? "Activar la música" : "Silenciar la música");
+        };
+        audio.addEventListener("play", reflejar);
+        audio.addEventListener("pause", reflejar);
+        reflejar();
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) audio.pause();
+            else if (historia.open && !silenciada && !escena.querySelector("video:not(:paused)")) reproducir();
+        });
+    }
+    function reproducir() {
+        audio.play().catch(() => {});
     }
 
     function ir(destino) {
@@ -164,12 +217,17 @@ function crearWrapped(pantallas) {
         boton("wrapped-zona adelante", "", "Siguiente", () => ir(actual + 1)),
         boton("wrapped-cerrar", "✕", "Cerrar", () => historia.close())
     );
+    if (sonido) historia.append(sonido);
     historia.addEventListener("keydown", (evento) => {
         if (evento.key === "ArrowRight") ir(actual + 1);
         if (evento.key === "ArrowLeft") ir(actual - 1);
     });
     // El "close" de este diálogo no debe llegar al de la ventana del día.
-    historia.addEventListener("close", () => cancelAnimationFrame(cuadro));
+    historia.addEventListener("close", () => {
+        cancelAnimationFrame(cuadro);
+        escena.querySelectorAll("video").forEach((video) => video.pause());
+        if (audio) audio.pause();
+    });
 
     return {
         historia,
@@ -177,6 +235,11 @@ function crearWrapped(pantallas) {
             actual = 0;
             historia.showModal();
             pintar();
+            if (audio) {
+                audio.currentTime = 0;
+                silenciada = false;
+                reproducir();
+            }
         },
     };
 }

@@ -208,12 +208,55 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
     font-weight: 600;
 }
 
-.wrapped-apodos li:nth-child(even) {
-    background: var(--dorado);
-    rotate: 3deg;
-}
+.wrapped-apodos li:nth-child(even) { rotate: 3deg; }
+
+/* Un color distinto para cada apodo. */
+.wrapped-apodos li:nth-child(6n+1) { background: #ffd966; color: #5c1a33; }
+.wrapped-apodos li:nth-child(6n+2) { background: #ff8fb8; color: #4a0f2a; }
+.wrapped-apodos li:nth-child(6n+3) { background: #8fd3ff; color: #0d3350; }
+.wrapped-apodos li:nth-child(6n+4) { background: #c9a7ff; color: #2e1457; }
+.wrapped-apodos li:nth-child(6n+5) { background: #ff7a59; color: #3d0f05; }
+.wrapped-apodos li:nth-child(6n) { background: #fff6e9; color: #7a1f3d; }
 
 .wrapped-apodos li:nth-child(odd) { rotate: -3deg; }
+
+/* Apodos en forma de árbol de navidad. */
+.wrapped-arbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.wrapped-arbol .estrella {
+    width: 84px;
+    margin-bottom: 6px;
+    fill: var(--dorado);
+    stroke: #fff6e9;
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 12px rgb(255 217 102 / 85%));
+}
+
+.wrapped-arbol .tronco {
+    width: 48px;
+    height: 46px;
+    margin-top: 12px;
+    background: #8a5a33;
+    border-radius: 0 0 8px 8px;
+}
+
+.wrapped-apodos.arbol { gap: 14px 6px; width: 100%; padding: 0; }
+.wrapped-apodos.arbol li { padding: 10px 15px; font-size: 1.1rem; white-space: nowrap; }
+
+/* Los dos pseudoelementos parten las filas: 1, luego 2, luego 3. */
+.wrapped-apodos.arbol::before,
+.wrapped-apodos.arbol::after { content: ""; flex-basis: 100%; height: 0; margin-top: -14px; order: 2; }
+.wrapped-apodos.arbol::after { order: 4; }
+.wrapped-apodos.arbol li:nth-child(1) { order: 1; }
+.wrapped-apodos.arbol li:nth-child(2),
+.wrapped-apodos.arbol li:nth-child(3) { order: 3; }
+.wrapped-apodos.arbol li:nth-child(n+4) { order: 5; padding-inline: 11px; font-size: 1rem; }
 
 /* Fotos estilo polaroid. */
 .wrapped-fotos {
@@ -249,12 +292,35 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
 
 .wrapped-fotos.completas { gap: 12px; }
 .wrapped-fotos.completas img {
+    max-height: none; /* la altura la limita wrapped.js sin recortar */
     flex-basis: 0;
     min-width: 0;
     width: auto;
     height: auto;
     border-width: 5px 5px 16px;
 }
+
+/* Collage: la primera foto grande y las demás en dos columnas. */
+.wrapped-fotos.collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: min(100%, 36dvh);
+}
+
+/* En la pantalla del collage el título es más pequeño para dar espacio a las fotos. */
+.wrapped-escena:has(.collage) .wrapped-grande { font-size: 1.9rem; }
+
+.wrapped-fotos.collage img {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    border-width: 5px;
+}
+
+.wrapped-fotos.collage img:first-child { grid-column: 1 / -1; rotate: -2deg; }
 
 /* Decoración navideña. */
 .wrapped-adorno {
@@ -308,6 +374,22 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
 .wrapped-zona.atras { left: 0; width: 33%; }
 .wrapped-zona.adelante { right: 0; width: 67%; }
 
+.wrapped-sonido {
+    position: absolute;
+    z-index: 2;
+    top: calc(26px + env(safe-area-inset-top));
+    right: 60px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.wrapped-sonido.apagada { opacity: 0.6; text-decoration: line-through; }
+
 .wrapped-cerrar {
     position: absolute;
     z-index: 2;
@@ -320,6 +402,19 @@ dialog.wrapped[data-fondo="verde"] { background: var(--verde); }
     color: #fff;
     font-size: 1.3rem;
     cursor: pointer;
+}
+
+/* Por encima de las zonas de toque, para que sus controles respondan. */
+.wrapped-video {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+    height: 46dvh;
+    flex-shrink: 0;
+    aspect-ratio: 478 / 850;
+    border: 5px solid #fff;
+    border-radius: 16px;
+    background: #000;
 }
 
 .wrapped-otra {

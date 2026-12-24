@@ -172,10 +172,11 @@ const DIAS = {
     24: {
         tipo: "wrapped",
         titulo: "Feliz Nochebuena",
-        texto: "Te preparé el resumen de nuestro año.",
+        texto: "¿Preparada para nuestro amor-wrapped 2026?",
+        musica: "media/dia-24-cancion.mp3",
         // fondo: "vino", "rosa", "cafe", "ciruela" o "verde"
         pantallas: [
-            { fondo: "vino", arriba: "Nuestro 2026", foto: "media/dia-24-portada.jpg", abajo: "Toca para avanzar" },
+            { fondo: "vino", arriba: "Amorcito - Wrapped 2026", foto: "media/dia-24-portada.jpg", abajo: "Toca para avanzar" },
             { fondo: "rosa", arriba: "Desde el 17 de mayo llevamos", numero: 221, abajo: "días siendo tú y yo", fotos: ["media/dia-24-17mayo.jpg"] },
             { fondo: "verde", arriba: "Nos hemos visto", numero: 183, abajo: "días.\nBueno, masomenos jijijij", completas: true, fotos: ["media/dia-24-vistos-1.jpg", "media/dia-24-vistos-2.jpg"] },
             { fondo: "ciruela", arriba: "He pasado viendo tu hermosa carita en videollamada", numero: 442, abajo: "horas", completas: true, fotos: ["media/dia-24-llamada-1.jpg", "media/dia-24-llamada-2.jpg"] },
@@ -188,9 +189,11 @@ const DIAS = {
                 { texto: "metopeche", foto: "media/dia-24-palabra-4.jpg", completa: true },
                 { texto: "meexploto", foto: "media/dia-24-palabra-5.jpg", completa: true },
             ] },
-            { fondo: "verde", arriba: "Nuestros apodos", apodos: ["sushi burrito", "muffin burrito", "papatin", "amosito", "papa mala", "papita"], fotos: ["media/dia-11-3.jpg"] },
-            { fondo: "ciruela", arriba: "Mi top 3 de ti", lista: ["Tu carita hermosa", "Tu voz mimada", "Tu espontaneidad"], fotos: ["media/dia-23-5.jpg"] },
-            { fondo: "verde", grande: "Feliz Navidad, amor", abajo: "Gracias por este año.\nEres mi tesoro más preciado\ny quiero muchos wrapped más contigo.", fotos: ["media/dia-24-portada.jpg"] },
+            { fondo: "verde", arriba: "Nuestros apodos", arbol: true, apodos: ["sushi burrito", "muffin burrito", "papatin", "amosito", "papa mala", "papita"] },
+            { fondo: "ciruela", arriba: "Mi top 3 de ti", lista: ["Tu carita hermosa", "Tu voz mimada", "Tu espontaneidad"], completas: true, fotos: ["media/dia-24-top3.jpg"] },
+            { fondo: "vino", arriba: "La estrella invitada:", grande: "Nuestra hija, Emma!!!", collage: true,
+              fotos: ["media/dia-24-emma-2.jpg", "media/dia-24-emma-1.jpg", "media/dia-24-emma-3.jpg", "media/dia-24-emma-4.jpg", "media/dia-24-emma-5.jpg"] },
+            { fondo: "verde", grande: "Feliz Navidad, amor", video: "media/dia-24-mensaje.mp4", portada: "media/dia-24-mensaje.jpg" },
         ],
     },
 };
