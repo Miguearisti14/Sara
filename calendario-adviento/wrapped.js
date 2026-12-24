@@ -59,6 +59,7 @@ function crearWrapped(pantallas, musica) {
 
     function pintar() {
         cancelAnimationFrame(cuadro);
+        visor.hidden = true;
         const pantalla = pantallas[actual];
         historia.dataset.fondo = pantalla.fondo;
         [...barras.children].forEach((barra, i) => barra.classList.toggle("vista", i <= actual));
@@ -122,6 +123,23 @@ function crearWrapped(pantallas, musica) {
                 if (audio && historia.open && !silenciada && !document.hidden) reproducir();
             });
             piezas.push(video);
+        }
+        if (pantalla.album) {
+            // Mosaico de miniaturas; al tocar una se ve completa.
+            const album = nodo("div", "wrapped-album");
+            pantalla.album.forEach(({ src, pos }, i) => {
+                const miniatura = boton("", "", `Ver foto ${i + 1}`, () => {
+                    visorFoto.src = src;
+                    visor.hidden = false;
+                });
+                const foto = nodo("img");
+                foto.src = src;
+                foto.alt = "";
+                if (pos) foto.style.objectPosition = pos;
+                miniatura.append(foto);
+                album.append(miniatura);
+            });
+            piezas.push(album);
         }
         if (pantalla.abajo) piezas.push(nodo("p", "wrapped-abajo", pantalla.abajo));
         if (pantalla.fotos) {
@@ -209,7 +227,15 @@ function crearWrapped(pantallas, musica) {
     }
     adorno.append(luces, ...esquinas);
 
+    // Visor de una foto del mosaico: se cierra al tocarlo.
+    const visor = boton("wrapped-visor", "", "Cerrar foto", () => { visor.hidden = true; });
+    const visorFoto = nodo("img");
+    visorFoto.alt = "";
+    visor.append(visorFoto);
+    visor.hidden = true;
+
     historia.append(
+        visor,
         adorno,
         barras,
         escena,
